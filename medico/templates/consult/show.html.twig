@@ -11,4 +11,5 @@
     <a href="{{ path('app_consult_confirm_delete',{'id':consultation.id} )}}">Supprimer</a>
     <a href="{{ path('app_consult_edit', {'id':consultation.id}) }}">Modifier</a>
     <a href="{{ path('app_consult_index')}}">Retour Menu</a>
+    <a href="{{ path('app_traitement_index', {'n' : consultation.id }) }}">Traitements</a>
 {% endblock %}

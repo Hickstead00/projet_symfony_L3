@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Traitement{% endblock %}
+
+{% block body %}
+    <h1>Traitement</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ traitement.id }}</td>
+            </tr>
+            <tr>
+                <th>Medicament</th>
+                <td>{{ traitement.medicament }}</td>
+            </tr>
+            <tr>
+                <th>Quantite</th>
+                <td>{{ traitement.quantite }}</td>
+            </tr>
+            <tr>
+                <th>Contenant</th>
+                <td>{{ traitement.contenant }}</td>
+            </tr>
+            <tr>
+                <th>Duree</th>
+                <td>{{ traitement.duree }}</td>
+            </tr>
+            <tr>
+                <th>Dosage</th>
+                <td>{{ traitement.dosage }}</td>
+            </tr>
+            <tr>
+                <th>Instructions_posologie</th>
+                <td>{{ traitement.instructionsPosologie }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}">back to list</a>
+
+    <a href="{{ path('app_traitement_edit', {'n': consultation.id, 'id': traitement.id}) }}">edit</a>
+
+    <a href="{{ path('app_traitement_confirm_delete', {'n': consultation.id, 'id': traitement.id}) }}">Supprimer</a>
+
+{% endblock %}

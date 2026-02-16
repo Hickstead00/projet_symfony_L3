@@ -1,0 +1,12 @@
+{% block title %}Confirmer la suppression{% endblock %}
+
+{% block body %}
+    <h1>Confirmer la suppression</h1>
+
+    <p>Êtes-vous certain de vouloir supprimer le traitement : <strong>{{ traitement.medicament }}</strong> ?</p>
+    <div>
+        {# Le bouton Annuler renvoie à l'index #}
+        <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}">Annuler</a>
+        {{ include('traitement/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

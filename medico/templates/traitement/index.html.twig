@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Traitement index{% endblock %}
+
+{% block body %}
+    <h1>Traitement index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Medicament</th>
+                <th>Quantite</th>
+                <th>Contenant</th>
+                <th>Duree</th>
+                <th>Dosage</th>
+                <th>Instructions_posologie</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for traitement in traitements %}
+            <tr>
+                <td>{{ traitement.id }}</td>
+                <td>{{ traitement.medicament }}</td>
+                <td>{{ traitement.quantite }}</td>
+                <td>{{ traitement.contenant }}</td>
+                <td>{{ traitement.duree }}</td>
+                <td>{{ traitement.dosage }}</td>
+                <td>{{ traitement.instructionsPosologie }}</td>
+                <td>
+                    <a href="{{ path('app_traitement_show', {'n': consultation.id,'id': traitement.id}) }}">show</a>
+                    <a href="{{ path('app_traitement_edit', {'n': consultation.id,'id': traitement.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_traitement_new', {'n': consultation.id}) }}">Create new</a>
+    <a href="{{ path('consult_show', {'id': consultation.id })}}">Consultation</a>
+{% endblock %}

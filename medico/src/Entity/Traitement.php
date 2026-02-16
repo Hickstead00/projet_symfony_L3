@@ -19,7 +19,9 @@ class Traitement
 
     #[ORM\Column]
     private ?int $quantite = null;
-    #[Assert\Choice(choices:['Boîte','Bouteille','Falcon','Tube'])]
+
+    public const CHOIX_CONTENANT = ['Boîte', 'Bouteille', 'Falcon', 'Tube'];
+    #[Assert\Choice(choices: self::CHOIX_CONTENANT)]
     #[ORM\Column(length: 255)]
     private ?string $contenant = null;
 

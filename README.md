@@ -79,3 +79,10 @@
 - Deux attributs distincts pour gérer la posologie : dosage (int) pour la quantité et instructions_posologie (text) pour la description détaillée. 
 - Génération de la migration avec la commande : `symfony console make:migration`. 
 - Application de la migration en base de données avec la commande : `symfony console doctrine:migrations:migrate`.
+
+**QUESTION 11 (GOMES CARDOSO Rui Pedro)**
+
+- Utilisation de la commande `symfony console make:crud Traitement` pour creer le controleur et les page twig
+- Modification dans le controleur des routes pour quel corresponde au URL donnée dans le sujet
+- Creation d'un bouton de confirmation pour delete un traitement a une consultation
+
