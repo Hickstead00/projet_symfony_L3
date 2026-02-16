@@ -66,7 +66,7 @@ final class ConsultController extends AbstractController
         }
 
     return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);
-        
+
     }
     #[Route('/{id}/delete', name: 'app_consult_confirm_delete', methods: ['GET'])]
     public function confirmDelete(Consultation $consultation): Response
@@ -74,7 +74,25 @@ final class ConsultController extends AbstractController
         return $this->render('consult/confirm_delete.html.twig',[
             'consultation' => $consultation
         ]);
-    
+
     }
-    
+
+    #[Route('/consults/{id}/edit', name: 'app_consult_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function edit(Request $request, Consultation $consultation, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(ConsultationType::class, $consultation);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('consult/edit.html.twig', [
+            'consultation' => $consultation,
+            'form' => $form
+        ]);
+    }
+
 }

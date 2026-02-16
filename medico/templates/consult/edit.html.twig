@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la consultation {{ consultation.description }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier la consultation : {{ consultation.description }}</h1>
+
+    <p><strong>Date de création :</strong> {{ consultation.date|date('d/m/Y') }}</p>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Enregistrer</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_consult_index') }}">Retour à la liste</a>
+{% endblock %}

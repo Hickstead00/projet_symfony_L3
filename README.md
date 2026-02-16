@@ -58,12 +58,16 @@
 - Ajout de la méthode 'new' pour gerer la création d'une consultation à l'URL `consults/new` via les méthodes GET et POST.
 - Création de la classe de formulaire 'ConsultationType' incluant des contraintes de validation ('Assert\NotBlank' pour l'age et 'Assert\Positive' pour la description).
 - Remplissage automatique de la date dans le contrôleur avec ('new \DataTime())
-- Création du template 'new.html.twig' et de '_form.html.twig' pour l'affichage
+- Création du template 'new.html.twig' et de '\_form.html.twig' pour l'affichage
 
 **QUESTION 8 (FAURE--BIGNOLAS Guerric)**
 
 - Ajout de la méthode du controller 'delete' et 'confirmDelete' pour supprimer et la page de confirmation de suppression ('/consults/n/delete')
-- Ajout des Templates associées 
+- Ajout des Templates associées
 - Ajout des liens dans l'index et le page de détails des consultations
 
+**QUESTION 9 (BODIN Virgile)**
 
+- Ajout de la méthode 'edit' dans le controller afin de modifier la consultation sans modifier la date de création originale
+- Ajout du template de modification 'edit.html.twig'
+- Ajout des liens dans l'index et la page de détail individuelle
