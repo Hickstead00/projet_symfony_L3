@@ -29,3 +29,16 @@
 * Création des migration avec la commande : 'symfony console make:migration'
 * Utilisation de la commande : 'symfony console doctrine:migration:migrate' pour faire les migration doctrine
 
+**QUESTION 4 (FAURE--BIGNOLAS Guerric)**
+
+* Si erreur de migration :
+    - rm migrations/Version*.php
+    - symfony console doctrine:database:drop --force
+    - symfony console m:mig
+    - symfony console d:m:m
+* Ajout de phpFaker avec : 'symfony composer require fakerphp/faker'
+* Ajout pour les fixtures : 'symfony composer require doctrine/doctrine-fixtures-bundle --dev'
+* Ajout des Fixtures et créations de AppFixtures.php
+* Executions des fixtures avec 'symfony console doctrine:fixtures:load'
+
+
