@@ -86,3 +86,14 @@
 - Modification dans le controleur des routes pour quel corresponde au URL donnée dans le sujet
 - Creation d'un bouton de confirmation pour delete un traitement a une consultation
 
+**QUESTION 12 (FAURE--BIGNOLAS Guerric)**
+
+- Ajout des fonctionnalités security avec : 'symfony composer require symfony/security-bundle'
+- Modifications du security.yaml pour ajouter les roles
+- Creation du User et ajout de ses propriétés ('symfony console make:user')
+- Ajout du hashage des password 
+- Ajout des fixtures : 
+    - admin -> ( email: "admin@gmail.com" mdp : "admin123" )
+    - medecin -> (email: "medecin@gmail.com" mdp : "medecin123")
+    - patient -> (email : "patient[1 à 5]@gmail.com" mdp : "patient123" )
+

@@ -3,12 +3,18 @@
 namespace App\Fixtures;
 
 use App\Entity\Consultation;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    private UserPasswordHasherInterface $passwordHasher;
+    public function __construct(UserPasswordHasherInterface $passwordHasher){
+        $this->passwordHasher = $passwordHasher;
+    }
     public function load(ObjectManager $manager): void
     {
         // $product = new Product();
@@ -73,6 +79,39 @@ class AppFixtures extends Fixture
             $consult->setDate($builder->dateTime());
             $manager->persist($consult);
         }
+
+        $admin = new User();
+        $admin->setEmail('admin@gmail.com');
+        $admin->setPassword($this->passwordHasher->hashPassword($admin,'admin123'));
+        $admin->setSsn("100000000000000");
+        $admin->setPrenom("admin");
+        $admin->setNom("admin");
+        $admin->setRoles(['ROLE_ADMIN']);
+        $manager->persist($admin);
+
+        $medecin =new User();
+        $medecin->setEmail('medecin@gmail.com');
+        $medecin->setPassword($this->passwordHasher->hashPassword($medecin,'medecin123'));
+        $medecin->setSsn("100000000000001");
+        $medecin->setPrenom("docteur");
+        $medecin->setNom("House");
+        $medecin->setRoles(['ROLE_MEDECIN']);
+        $manager->persist($medecin);
+
+        for ($i = 0; $i < 5; $i++) {
+            $patient = new User();
+            $patient->setEmail('patient' . ($i + 1) . '@gmail.com');
+            $patient->setPassword($this->passwordHasher->hashPassword($patient, 'patient123'));
+            $patient->setSsn($faker->numerify('1##############'));
+            $patient->setPrenom($faker->firstName());
+            $patient->setNom($faker->lastName());
+            $patient->setRoles(['ROLE_PATIENT']);
+            $manager->persist($patient);
+        }
+
+
+
+
 
 
         $manager->flush();
