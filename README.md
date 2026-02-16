@@ -8,11 +8,17 @@
 
 
 
-\*\*QUESTION 1 (BODIN VIRGILE)\*\*
-
-
+**QUESTION 1 (BODIN VIRGILE)**
 
 * Initialisation du dépôt git, de gitignore et attribute
 * Initialisation du projet Symfony via la commande -> symfony new medico --webapp
 * Démarrage test de l'application via la commande -> symfony server:start --port=8000 --allow-all-ip
 * Test de l'URL -> http://localhost:8080/ Tout fonctionne
+
+
+**QUESTION 2 (AMGHAR Gassien)**
+
+* Création du controleur 'AboutController' pour la page About.
+* Création du template about.
+* Utilisation de la commande : 'symfony console make:controller AboutController' pour leurs créations.
+* Test de l'URL -> http://localhost:8080/about 
