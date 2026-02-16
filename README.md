@@ -52,3 +52,11 @@
 - Ajout de la méthode index pour permettre l'affichage de la page index à l'URL `consults/`.
 - Ajout du template `index.html.twig` pour gérer l'affichage de la page affichant la liste des consultations.
 - Modification du template show.html.twig afin que le bouton de retour nous renvoie bien à l'URL `consults/`.
+
+**QUESTION 7 (GOMES CARDOSO Rui Pedro)**
+
+- Ajout de la méthode 'new' pour gerer la création d'une consultation à l'URL `consults/new` via les méthodes GET et POST.
+- Création de la classe de formulaire 'ConsultationType' incluant des contraintes de validation ('Assert\NotBlank' pour l'age et 'Assert\Positive' pour la description).
+- Remplissage automatique de la date dans le contrôleur avec ('new \DataTime())
+- Création du template 'new.html.twig' et de '_form.html.twig' pour l'affichage
+
