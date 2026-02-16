@@ -102,9 +102,9 @@ class AppFixtures extends Fixture
             $patient = new User();
             $patient->setEmail('patient' . ($i + 1) . '@gmail.com');
             $patient->setPassword($this->passwordHasher->hashPassword($patient, 'patient123'));
-            $patient->setSsn($faker->numerify('1##############'));
-            $patient->setPrenom($faker->firstName());
-            $patient->setNom($faker->lastName());
+            $patient->setSsn($builder->numerify('1##############'));
+            $patient->setPrenom($builder->firstName());
+            $patient->setNom($builder->lastName());
             $patient->setRoles(['ROLE_PATIENT']);
             $manager->persist($patient);
         }
