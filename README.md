@@ -60,3 +60,10 @@
 - Remplissage automatique de la date dans le contrôleur avec ('new \DataTime())
 - Création du template 'new.html.twig' et de '_form.html.twig' pour l'affichage
 
+**QUESTION 8 (FAURE--BIGNOLAS Guerric)**
+
+- Ajout de la méthode du controller 'delete' et 'confirmDelete' pour supprimer et la page de confirmation de suppression ('/consults/n/delete')
+- Ajout des Templates associées 
+- Ajout des liens dans l'index et le page de détails des consultations
+
+

@@ -57,8 +57,24 @@ final class ConsultController extends AbstractController
         ]);
 
      }
+     #[Route('/{id}/del', name: 'app_consult_delete', methods: ['POST'])]
+    public function delete(Request $request, Consultation $consultation, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$consultation->getId(), $request->getPayload()->getString('_token'))) {
+            $entityManager->remove($consultation);
+            $entityManager->flush();
+        }
 
-
-
+    return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);
+        
+    }
+    #[Route('/{id}/delete', name: 'app_consult_confirm_delete', methods: ['GET'])]
+    public function confirmDelete(Consultation $consultation): Response
+    {
+        return $this->render('consult/confirm_delete.html.twig',[
+            'consultation' => $consultation
+        ]);
+    
+    }
     
 }

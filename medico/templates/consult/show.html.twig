@@ -8,6 +8,6 @@
     <p><strong>Âge du patient :</strong> {{ consultation.age }} ans</p>
     <p><strong>Date :</strong> {{ consultation.date|date('d/m/Y') }}</p>
     <p><strong>Description :</strong> {{ consultation.description }}</p>
-
+    <a href="{{ path('app_consult_confirm_delete',{'id':consultation.id} )}}">supprimer</a>
     <a href="/consults">Retour</a>
 {% endblock %}

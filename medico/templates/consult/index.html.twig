@@ -18,7 +18,8 @@
             <td> {{c.date | date('d/m/Y')}} </td>
             <td> {{ c.description|slice(0, 20) }}</td>
             <td>
-                <a href="{{ path('consult_show',{'id': c.id} )}}">Consulation détaillée</a> 
+                <a href="{{ path('consult_show',{'id': c.id} )}}">Consulation détaillée</a>
+                <a href="{{ path('app_consult_confirm_delete',{'id':c.id} )}}">supprimer</a>
             </td>
         </tr>
     {% endfor %}
