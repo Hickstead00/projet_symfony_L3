@@ -1,0 +1,28 @@
+{% block title %}Listes des consultations {% endblock %}
+
+{% block body %}
+
+    <h1>Consultations</h1>
+    <table class="table">
+    <thead>
+        <tr>
+            <th>Age</th>
+            <th>Date</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for c in consult %}
+        <tr>
+            <td> {{c.age}} </td>
+            <td> {{c.date | date('d/m/Y')}} </td>
+            <td> {{ c.description|slice(0, 20) }}</td>
+            <td>
+                <a href="{{ path('consult_show',{'id': c.id} )}}">Consulation détaillée</a> 
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+
+{% endblock %}

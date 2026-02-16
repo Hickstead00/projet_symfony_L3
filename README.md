@@ -46,3 +46,9 @@
 - Création du Controller ConsultContoller via la commande `symfony console make:controller ConsultController`
 - Modification du template show.html.twig afin d'afficher les consultations
 - Test des différents URL -> http://localhost:8080/consults/n ou n est un id de consultation ainsi que le retour au /about
+
+**QUESTION 6 (AMGHAR Gassien)**
+
+- Ajout de la méthode index pour permettre l'affichage de la page index à l'URL `consults/`.
+- Ajout du template `index.html.twig` pour gérer l'affichage de la page affichant la liste des consultations.
+- Modification du template show.html.twig afin que le bouton de retour nous renvoie bien à l'URL `consults/`.

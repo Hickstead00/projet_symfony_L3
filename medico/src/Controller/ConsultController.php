@@ -22,4 +22,13 @@ final class ConsultController extends AbstractController
             'consultation' => $consultation,
         ]);
     }
+
+     #[Route('/consults', methods: ['GET'])]
+    public function index(ConsultationRepository $repository): Response
+    {
+        return $this -> render('consult/index.html.twig', [
+            'consult' => $repository->findAll(),
+        ]);
+    }
+    
 }
