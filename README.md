@@ -62,12 +62,20 @@
 
 **QUESTION 8 (FAURE--BIGNOLAS Guerric)**
 
-- Ajout de la méthode du controller 'delete' et 'confirmDelete' pour supprimer et la page de confirmation de suppression ('/consults/n/delete')
+- Ajout de la méthode du controller `delete` et `confirmDelete` pour supprimer et la page de confirmation de suppression (`/consults/n/delete`)
 - Ajout des Templates associées
 - Ajout des liens dans l'index et le page de détails des consultations
 
 **QUESTION 9 (BODIN Virgile)**
 
-- Ajout de la méthode 'edit' dans le controller afin de modifier la consultation sans modifier la date de création originale
-- Ajout du template de modification 'edit.html.twig'
+- Ajout de la méthode `edit` dans le controller afin de modifier la consultation sans modifier la date de création originale
+- Ajout du template de modification `edit.html.twig`
 - Ajout des liens dans l'index et la page de détail individuelle
+
+**QUESTION 10 (AMGHAR Gassien)** 
+
+- Création de l'entité Traitement avec la commande : `symfony console make:entity Traitement`. 
+- Utilisation de `Assert\Choice` pour valider les valeurs possibles de l'attribut contenant. 
+- Deux attributs distincts pour gérer la posologie : dosage (int) pour la quantité et instructions_posologie (text) pour la description détaillée. 
+- Génération de la migration avec la commande : `symfony console make:migration`. 
+- Application de la migration en base de données avec la commande : `symfony console doctrine:migrations:migrate`.

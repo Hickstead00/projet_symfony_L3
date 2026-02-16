@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ConsultationRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -22,6 +24,17 @@ class Consultation
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $date = null;
+
+    /**
+     * @var Collection<int, Traitement>
+     */
+    #[ORM\OneToMany(targetEntity: Traitement::class, mappedBy: 'consultation')]
+    private Collection $traitement;
+
+    public function __construct()
+    {
+        $this->traitement = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -60,6 +73,36 @@ class Consultation
     public function setDate(\DateTime $date): static
     {
         $this->date = $date;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Traitement>
+     */
+    public function getTraitement(): Collection
+    {
+        return $this->traitement;
+    }
+
+    public function addTraitement(Traitement $traitement): static
+    {
+        if (!$this->traitement->contains($traitement)) {
+            $this->traitement->add($traitement);
+            $traitement->setConsultation($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTraitement(Traitement $traitement): static
+    {
+        if ($this->traitement->removeElement($traitement)) {
+            // set the owning side to null (unless already changed)
+            if ($traitement->getConsultation() === $this) {
+                $traitement->setConsultation(null);
+            }
+        }
 
         return $this;
     }
