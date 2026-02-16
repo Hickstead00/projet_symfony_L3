@@ -22,3 +22,10 @@
 * Création du template about.
 * Utilisation de la commande : 'symfony console make:controller AboutController' pour leurs créations.
 * Test de l'URL -> http://localhost:8080/about 
+
+**QUESTION 3 (GOMES CARDOSO Rui Pedro)**
+
+* Création du modèle Consultation avec la commande : 'symfony console make:entity Consultation'
+* Création des migration avec la commande : 'symfony console make:migration'
+* Utilisation de la commande : 'symfony console doctrine:migration:migrate' pour faire les migration doctrine
+
