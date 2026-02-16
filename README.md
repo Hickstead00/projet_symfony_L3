@@ -1,4 +1,4 @@
-\- BODIN Virgile L3 MIAGE virgile.bodin@etu.univ-orleans.fr 
+\- BODIN Virgile L3 MIAGE virgile.bodin@etu.univ-orleans.fr
 
 \- GOMES CARDOSO Rui Pedro L3 MIAGE rui-pedro.gomes-cardoso@etu.univ-orleans.fr
 
@@ -6,39 +6,43 @@
 
 \- FAURE-BIGNOLAS Guerric L3 MIAGE guerric.faure-bignolas@etu.univ-orleans.fr
 
-
-
 **QUESTION 1 (BODIN VIRGILE)**
 
-* Initialisation du dépôt git, de gitignore et attribute
-* Initialisation du projet Symfony via la commande -> symfony new medico --webapp
-* Démarrage test de l'application via la commande -> symfony server:start --port=8000 --allow-all-ip
-* Test de l'URL -> http://localhost:8080/ Tout fonctionne
-
+- Initialisation du dépôt git, de gitignore et attribute
+- Initialisation du projet Symfony via la commande -> `symfony new medico --webapp`
+- Démarrage test de l'application via la commande -> `symfony server:start --port=8000 --allow-all-ip`
+- Test de l'URL -> http://localhost:8080/ Tout fonctionne
 
 **QUESTION 2 (AMGHAR Gassien)**
 
-* Création du controleur 'AboutController' pour la page About.
-* Création du template about.
-* Utilisation de la commande : 'symfony console make:controller AboutController' pour leurs créations.
-* Test de l'URL -> http://localhost:8080/about 
+- Création du controleur 'AboutController' pour la page About.
+- Création du template about.
+- Utilisation de la commande : `symfony console make:controller AboutController` pour leurs créations.
+- Test de l'URL -> http://localhost:8080/about
 
 **QUESTION 3 (GOMES CARDOSO Rui Pedro)**
 
-* Création du modèle Consultation avec la commande : 'symfony console make:entity Consultation'
-* Création des migration avec la commande : 'symfony console make:migration'
-* Utilisation de la commande : 'symfony console doctrine:migration:migrate' pour faire les migration doctrine
+- Création du modèle Consultation avec la commande : `symfony console make:entity Consultation`
+- Création des migration avec la commande : `symfony console make:migration`
+- Utilisation de la commande : `symfony console doctrine:migration:migrate` pour faire les migration doctrine
 
 **QUESTION 4 (FAURE--BIGNOLAS Guerric)**
 
-* Si erreur de migration :
-    - rm migrations/Version*.php
-    - symfony console doctrine:database:drop --force
-    - symfony console m:mig
-    - symfony console d:m:m
-* Ajout de phpFaker avec : 'symfony composer require fakerphp/faker'
-* Ajout pour les fixtures : 'symfony composer require doctrine/doctrine-fixtures-bundle --dev'
-* Ajout des Fixtures et créations de AppFixtures.php
-* Executions des fixtures avec 'symfony console doctrine:fixtures:load'
+- Si erreur de migration :
+  - rm migrations/Version\*.php
+  - symfony console doctrine:database:drop --force
+  - symfony console m:mig
+  - symfony console d:m:m
+- Ajout de phpFaker avec : `symfony composer require fakerphp/faker`
+- Ajout pour les fixtures : `symfony composer require doctrine/doctrine-fixtures-bundle --dev`
+- Ajout des Fixtures et créations de AppFixtures.php
+- Executions des fixtures avec `symfony console doctrine:fixtures:load`
 
+**QUESTION 5 (BODIN Virgile)**
 
+- Récupération des modifications effectuées dans le composer.json (notamment pour récupérer la dépendance faker) via la commande -> symfony composer install
+- Execution de la commande -> `symfony console doctrine:migrations:migrate` pour récupérer les migrations
+- Execution de la commande -> `symfony console doctrine:fixtures:load` pour récupérer le jeu de donné
+- Création du Controller ConsultContoller via la commande `symfony console make:controller ConsultController`
+- Modification du template show.html.twig afin d'afficher les consultations
+- Test des différents URL -> http://localhost:8080/consults/n ou n est un id de consultation ainsi que le retour au /about

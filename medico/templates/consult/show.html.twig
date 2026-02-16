@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Consultation #{{ consultation.id }}{% endblock %}
+
+{% block body %}
+    <h1>Consultation #{{ consultation.id }}</h1>
+
+    <p><strong>Âge du patient :</strong> {{ consultation.age }} ans</p>
+    <p><strong>Date :</strong> {{ consultation.date|date('d/m/Y') }}</p>
+    <p><strong>Description :</strong> {{ consultation.description }}</p>
+
+    <a href="/about">Retour</a>
+{% endblock %}
