@@ -1,0 +1,30 @@
+###> symfony/framework-bundle ###
+/medico/.env.local
+/medico/.env.local.php
+/medico/.env.*.local
+/medico/config/secrets/prod/prod.decrypt.private.php
+/medico/public/bundles/
+/medico/var/
+/medico/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/medico/phpunit.xml
+/medico/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> symfony/asset-mapper ###
+/medico/public/assets/
+/medico/assets/vendor/
+###< symfony/asset-mapper ###
+
+.idea/
+.vscode/
+
+
+.DS_Store
+Thumbs.db
+
+# SQLite
+*.db
+*.sqlite
