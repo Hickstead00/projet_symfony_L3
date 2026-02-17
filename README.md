@@ -72,12 +72,12 @@
 - Ajout du template de modification `edit.html.twig`
 - Ajout des liens dans l'index et la page de détail individuelle
 
-**QUESTION 10 (AMGHAR Gassien)** 
+**QUESTION 10 (AMGHAR Gassien)**
 
-- Création de l'entité Traitement avec la commande : `symfony console make:entity Traitement`. 
-- Utilisation de `Assert\Choice` pour valider les valeurs possibles de l'attribut contenant. 
-- Deux attributs distincts pour gérer la posologie : dosage (int) pour la quantité et instructions_posologie (text) pour la description détaillée. 
-- Génération de la migration avec la commande : `symfony console make:migration`. 
+- Création de l'entité Traitement avec la commande : `symfony console make:entity Traitement`.
+- Utilisation de `Assert\Choice` pour valider les valeurs possibles de l'attribut contenant.
+- Deux attributs distincts pour gérer la posologie : dosage (int) pour la quantité et instructions_posologie (text) pour la description détaillée.
+- Génération de la migration avec la commande : `symfony console make:migration`.
 - Application de la migration en base de données avec la commande : `symfony console doctrine:migrations:migrate`.
 
 **QUESTION 11 (GOMES CARDOSO Rui Pedro)**
@@ -91,9 +91,18 @@
 - Ajout des fonctionnalités security avec : 'symfony composer require symfony/security-bundle'
 - Modifications du security.yaml pour ajouter les roles
 - Creation du User et ajout de ses propriétés ('symfony console make:user')
-- Ajout du hashage des password 
-- Ajout des fixtures : 
-    - admin -> ( email: "admin@gmail.com" mdp : "admin123" )
-    - medecin -> (email: "medecin@gmail.com" mdp : "medecin123")
-    - patient -> (email : "patient[1 à 5]@gmail.com" mdp : "patient123" )
+- Ajout du hashage des password
+- Ajout des fixtures :
+  - admin -> ( email: "admin@gmail.com" mdp : "admin123" )
+  - medecin -> (email: "medecin@gmail.com" mdp : "medecin123")
+  - patient -> (email : "patient[1 à 5]@gmail.com" mdp : "patient123" )
 
+**QUESTION 13 (BODIN Virgile)**
+
+- Création du formulaire et du template de login via la commande `symfony console make:security:form-login`
+- Création du formulaire et du template d'inscription via la commande `symfony console make:registration-form`
+- Edition des fichiers crées par ces commandes symfony pour correspondre au comportement voulu (redirection après login, logout) notamment dans le fichier security.yaml
+- Modification du base.html.twig pour ajouter une nav bar simpliste affichant l'utilisateur connecté courant, ainsi qu'offrant la possibilité de se déconnecter
+- Ajout des champs en tête de l'entité User afin d'avoir un système d'erreur plus amical qu'une cessation de l'application brute à cause des contraintes d'unicité des tables de BDD
+  `#[UniqueEntity(fields: ['email'], message: 'Il existe déjà un compte avec cet email')]`
+  `#[UniqueEntity(fields: ['ssn'], message: 'Ce numéro de sécurité sociale est déjà utilisé')]`

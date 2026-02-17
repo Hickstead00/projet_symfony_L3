@@ -12,6 +12,14 @@
         {% endblock %}
     </head>
     <body>
+        <nav>
+            <a href="{{ path('app_consult_index') }}">Consultations</a>
+            {% if app.user %}
+            | Connecté : {{ app.user.prenom }} {{ app.user.nom }} ({{ app.user.roles|join(', ') }})
+            | <a href="{{ path('app_logout') }}">Déconnexion</a>
+            {% endif %}
+        </nav>
+        <hr>
         {% block body %}{% endblock %}
     </body>
 </html>
