@@ -35,6 +35,7 @@ class Traitement
     private ?string $instructions_posologie = null;
 
     #[ORM\ManyToOne(inversedBy: 'traitement')]
+    #[ORM\JoinColumn(nullable:false,onDelete:'CASCADE')]
     private ?Consultation $consultation = null;
 
     public function getId(): ?int

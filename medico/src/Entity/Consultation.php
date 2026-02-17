@@ -28,8 +28,16 @@ class Consultation
     /**
      * @var Collection<int, Traitement>
      */
-    #[ORM\OneToMany(targetEntity: Traitement::class, mappedBy: 'consultation')]
+    #[ORM\OneToMany(targetEntity: Traitement::class, mappedBy: 'consultation',cascade:['remove'])]
     private Collection $traitement;
+
+    #[ORM\ManyToOne(inversedBy: 'consultations')]
+    #[ORM\JoinColumn(onDelete:'CASCADE')]
+    private ?User $patient = null;
+
+    #[ORM\ManyToOne(inversedBy: 'consultationsMed')]
+    #[ORM\JoinColumn(onDelete:'CASCADE')]
+    private ?User $medecin = null;
 
     public function __construct()
     {
@@ -103,6 +111,30 @@ class Consultation
                 $traitement->setConsultation(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getPatient(): ?User
+    {
+        return $this->patient;
+    }
+
+    public function setPatient(?User $patient): static
+    {
+        $this->patient = $patient;
+
+        return $this;
+    }
+
+    public function getMedecin(): ?User
+    {
+        return $this->medecin;
+    }
+
+    public function setMedecin(?User $medecin): static
+    {
+        $this->medecin = $medecin;
 
         return $this;
     }

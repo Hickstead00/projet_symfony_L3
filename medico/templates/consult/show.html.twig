@@ -8,6 +8,21 @@
     <p><strong>Âge du patient :</strong> {{ consultation.age }} ans</p>
     <p><strong>Date :</strong> {{ consultation.date|date('d/m/Y') }}</p>
     <p><strong>Description :</strong> {{ consultation.description }}</p>
+    <p><strong>Medecin :</strong>
+        {% if consultation.medecin %}
+        {{ consultation.medecin.nom}} |{{ consultation.medecin.prenom }}
+        {%endif%}
+    </p>
+    <p><strong>Patient :</strong>
+        {% if consultation.patient %}
+        {{ consultation.patient.nom}} |{{consultation.patient.prenom }}
+        <form method="post" action="{{ path('app_user_delete', {'id': consultation.patient.id}) }}" onsubmit="return confirm('supprimer user?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ consultation.patient.id) }}">
+            <button>Supprimer le Patient</button>
+        </form>
+        </form>
+        {%endif%}
+    </p>
     <a href="{{ path('app_consult_confirm_delete',{'id':consultation.id} )}}">Supprimer</a>
     <a href="{{ path('app_consult_edit', {'id':consultation.id}) }}">Modifier</a>
     <a href="{{ path('app_consult_index')}}">Retour Menu</a>

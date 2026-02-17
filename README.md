@@ -29,10 +29,10 @@
 **QUESTION 4 (FAURE--BIGNOLAS Guerric)**
 
 - Si erreur de migration :
-  - rm migrations/Version\*.php
-  - symfony console doctrine:database:drop --force
-  - symfony console m:mig
-  - symfony console d:m:m
+  - 'rm migrations/Version\*.php'
+  - 'symfony console doctrine:database:drop --force'
+  - 'symfony console m:mig'
+  - 'symfony console d:m:m'
 - Ajout de phpFaker avec : `symfony composer require fakerphp/faker`
 - Ajout pour les fixtures : `symfony composer require doctrine/doctrine-fixtures-bundle --dev`
 - Ajout des Fixtures et créations de AppFixtures.php
@@ -106,3 +106,12 @@
 - Ajout des champs en tête de l'entité User afin d'avoir un système d'erreur plus amical qu'une cessation de l'application brute à cause des contraintes d'unicité des tables de BDD
   `#[UniqueEntity(fields: ['email'], message: 'Il existe déjà un compte avec cet email')]`
   `#[UniqueEntity(fields: ['ssn'], message: 'Ce numéro de sécurité sociale est déjà utilisé')]`
+
+**QUESTION 14 (FAURE--BIGNOLAS GUERRIC)**
+
+- Ajout des relations ManyToOne entre consultations et User pour patient et medecin
+- (Lorsqu'un patient ou un medecin est supprimée, la consultation et les traitements seront supprimées grace à cascade:['remove'])
+- Lorsqu'une consultation est supprimée, les traitements associées sont également supprimées grace à #[ORM\JoinColumn(onDelete:'CASCADE')] et cascade:['remove']
+- Ajout dans les templates de la visualisations du patient et medecin lié à la consultation
+- Ajout de la fonctionnalité de suppréssion du user de la consultation dans le show pour tester le delete en cascade
+- Modif du form + _toString dans User

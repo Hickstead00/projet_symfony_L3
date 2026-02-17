@@ -71,15 +71,8 @@ class AppFixtures extends Fixture
     "Consultation pour insomnie chronique",
     "Consultation pour allergie aux pollens",
     "Consultation pour crise de goutte"];
-
-        for ($k=0;$k<50;$k++){
-            $consult = new Consultation();
-            $consult->setAge($builder->numberBetween(1,100));
-            $consult->setDescription($builder->randomElement($motifsConsultation));
-            $consult->setDate($builder->dateTime());
-            $manager->persist($consult);
-        }
-
+    $listPatients= [];
+        
         $admin = new User();
         $admin->setEmail('admin@gmail.com');
         $admin->setPassword($this->passwordHasher->hashPassword($admin,'admin123'));
@@ -89,6 +82,7 @@ class AppFixtures extends Fixture
         $admin->setRoles(['ROLE_ADMIN']);
         $manager->persist($admin);
 
+
         $medecin =new User();
         $medecin->setEmail('medecin@gmail.com');
         $medecin->setPassword($this->passwordHasher->hashPassword($medecin,'medecin123'));
@@ -97,7 +91,7 @@ class AppFixtures extends Fixture
         $medecin->setNom("House");
         $medecin->setRoles(['ROLE_MEDECIN']);
         $manager->persist($medecin);
-
+        
         for ($i = 0; $i < 5; $i++) {
             $patient = new User();
             $patient->setEmail('patient' . ($i + 1) . '@gmail.com');
@@ -106,8 +100,25 @@ class AppFixtures extends Fixture
             $patient->setPrenom($builder->firstName());
             $patient->setNom($builder->lastName());
             $patient->setRoles(['ROLE_PATIENT']);
+            $listPatients[]=$patient;
             $manager->persist($patient);
         }
+
+        for ($k=0;$k<50;$k++){
+            $consult = new Consultation();
+            $consult->setAge($builder->numberBetween(1,100));
+            $consult->setDescription($builder->randomElement($motifsConsultation));
+            $consult->setDate($builder->dateTime());
+            $consult->setMedecin($medecin);
+            $consult->setPatient($builder->randomElement($listPatients));
+            $manager->persist($consult);
+        }
+
+        
+
+        
+
+        
 
 
 

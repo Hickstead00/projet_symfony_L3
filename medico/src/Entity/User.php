@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -46,6 +48,25 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 10, nullable: true)]
     private ?string $genre = null;
+
+    /**
+     * @var Collection<int, Consultation>
+     */
+    #[ORM\OneToMany(targetEntity: Consultation::class, mappedBy: 'patient',cascade:['remove'])]
+
+    private Collection $consultations;
+
+    /**
+     * @var Collection<int, Consultation>
+     */
+    #[ORM\OneToMany(targetEntity: Consultation::class, mappedBy: 'medecin',cascade:['remove'])]
+    private Collection $consultationsMed;
+
+    public function __construct()
+    {
+        $this->consultations = new ArrayCollection();
+        $this->consultationsMed = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -168,5 +189,69 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->genre = $genre;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Consultation>
+     */
+    public function getConsultations(): Collection
+    {
+        return $this->consultations;
+    }
+
+    public function addConsultation(Consultation $consultation): static
+    {
+        if (!$this->consultations->contains($consultation)) {
+            $this->consultations->add($consultation);
+            $consultation->setPatient($this);
+        }
+
+        return $this;
+    }
+
+    public function removeConsultation(Consultation $consultation): static
+    {
+        if ($this->consultations->removeElement($consultation)) {
+            // set the owning side to null (unless already changed)
+            if ($consultation->getPatient() === $this) {
+                $consultation->setPatient(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Consultation>
+     */
+    public function getConsultationsMed(): Collection
+    {
+        return $this->consultationsMed;
+    }
+
+    public function addConsultationsMed(Consultation $consultationsMed): static
+    {
+        if (!$this->consultationsMed->contains($consultationsMed)) {
+            $this->consultationsMed->add($consultationsMed);
+            $consultationsMed->setMedecin($this);
+        }
+
+        return $this;
+    }
+
+    public function removeConsultationsMed(Consultation $consultationsMed): static
+    {
+        if ($this->consultationsMed->removeElement($consultationsMed)) {
+            // set the owning side to null (unless already changed)
+            if ($consultationsMed->getMedecin() === $this) {
+                $consultationsMed->setMedecin(null);
+            }
+        }
+
+        return $this;
+    }
+    public function __toString(): string 
+    {
+        return $this -> nom . " " . $this -> prenom;
     }
 }
