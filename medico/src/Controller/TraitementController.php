@@ -16,10 +16,10 @@ use Symfony\Component\Routing\Attribute\Route;
 final class TraitementController extends AbstractController
 {
     #[Route(name: 'app_traitement_index', methods: ['GET'])]
-    public function index(Consultation $n): Response
+    public function index(Consultation $n, Request $request, TraitementRepository $traitementRepository): Response
     {
         $user = $this->getUser();
-        
+
         $isAdmin = $this->isGranted('ROLE_ADMIN');
         $isMedecin = ($n->getMedecin() === $user);
         $isPatient = ($n->getPatient() === $user);
@@ -28,9 +28,15 @@ final class TraitementController extends AbstractController
             $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas accéder aux traitements de cette consultation.');
             return $this->redirectToRoute('app_consult_index');
         }
+
+        $offset = max(0, $request->query->getInt('offset', 0));
+        $paginator = $traitementRepository->getTraitementPaginator($offset, ['consultation' => $n]);
+
         return $this->render('traitement/index.html.twig', [
-            'traitements' => $n->getTraitement(),
+            'traitements' => $paginator,
             'consultation' => $n,
+            'previous' => $offset - TraitementRepository::ITEMS_PER_PAGE,
+            'next' => min(count($paginator), $offset + TraitementRepository::ITEMS_PER_PAGE),
         ]);
     }
 
@@ -71,17 +77,17 @@ final class TraitementController extends AbstractController
     {
         if ($traitement->getConsultation() !== $n) {
             $this->addFlash('danger', "Erreur : Ce traitement n'appartient pas à la consultation demandée.");
-            return $this->redirectToRoute('app_traitement_index', ['n' => $n->getId()]);        
+            return $this->redirectToRoute('app_traitement_index', ['n' => $n->getId()]);
         }
 
         $user = $this->getUser();
         $isAdmin = $this->isGranted('ROLE_ADMIN');
-        
-       
+
+
         $isMedecin = ($n->getMedecin() === $user);
         $isPatient = ($n->getPatient() === $user);
 
-        
+
         if (!$isAdmin && !$isMedecin && !$isPatient) {
             $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas voir ce traitement.');
             return $this->redirectToRoute('app_consult_index');
@@ -137,7 +143,7 @@ final class TraitementController extends AbstractController
         $user = $this->getUser();
         $isAdmin = $this->isGranted('ROLE_ADMIN');
         $isMedecin = ($n->getMedecin() === $user);
-        
+
         if (!$isAdmin && !$isMedecin) {
             $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas supprimer ce traitement.');
             return $this->redirectToRoute('app_traitement_index', ['n' => $n->getId()]);
@@ -146,7 +152,7 @@ final class TraitementController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$traitement->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($traitement);
             $entityManager->flush();
-           
+
         }
 
         return $this->redirectToRoute('app_traitement_index', ['n' => $n->getId()]);

@@ -22,15 +22,15 @@ final class ConsultController extends AbstractController
 
         if (!$consultation) {
             $this->addFlash('danger', 'Consultation non trouvée !');
-            return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);   
+            return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        
-        $isAdmin = $this->isGranted('ROLE_ADMIN'); 
-        $isMedecin = ($consultation->getMedecin() === $user); 
-        $isPatient = ($consultation->getPatient() === $user); 
 
-        
+        $isAdmin = $this->isGranted('ROLE_ADMIN');
+        $isMedecin = ($consultation->getMedecin() === $user);
+        $isPatient = ($consultation->getPatient() === $user);
+
+
         if (!$isAdmin && !$isMedecin && !$isPatient) {
             $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas voir cette consultation.');
             return $this->redirectToRoute('app_consult_index');
@@ -43,20 +43,23 @@ final class ConsultController extends AbstractController
     }
 
     #[Route('/consults', name:'app_consult_index' ,methods: ['GET'])]
-    public function index(ConsultationRepository $repository): Response
+    public function index(ConsultationRepository $repository, Request $request): Response
     {
         $user = $this->getUser();
-        $consultations = [];
+        $offset = max(0, $request->query->getInt('offset', 0));
+
         if ($this->isGranted('ROLE_ADMIN')){
-            $consultations = $repository->findAll();
+            $paginator = $repository->getConsultationPaginator($offset);
         } elseif ($this->isGranted('ROLE_MEDECIN')){
-            $consultations = $repository->findBy(['medecin' => $user]);
+            $paginator = $repository->getConsultationPaginator($offset, ['medecin' => $user]);
         } elseif ($this->isGranted('ROLE_PATIENT')){
-            $consultations = $repository->findBy(['patient' => $user]);
+            $paginator = $repository->getConsultationPaginator($offset, ['patient' => $user]);
         }
 
         return $this -> render('consult/index.html.twig', [
-            'consult' => $consultations,
+            'consult' => $paginator,
+            'previous' => $offset - ConsultationRepository::ITEMS_PER_PAGE,
+            'next' => min(count($paginator), $offset + ConsultationRepository::ITEMS_PER_PAGE),
         ]);
     }
 
@@ -110,7 +113,7 @@ final class ConsultController extends AbstractController
         $isMedecin = $this->isGranted('ROLE_MEDECIN');
         if (!$isAdmin && !$isMedecin) {
             $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas supprimmer la consulation.');
-            return $this->redirectToRoute('consult_show', ['id' => $consultation->getId()], Response::HTTP_SEE_OTHER);        
+            return $this->redirectToRoute('consult_show', ['id' => $consultation->getId()], Response::HTTP_SEE_OTHER);
         }
         return $this->render('consult/confirm_delete.html.twig',[
             'consultation' => $consultation
@@ -123,13 +126,13 @@ final class ConsultController extends AbstractController
     {
         $form = $this->createForm(ConsultationType::class, $consultation);
         $form->handleRequest($request);
-        
+
         $user = $this->getUser();
         $isAdmin = $this->isGranted('ROLE_ADMIN');
         $isMedecin = $this->isGranted('ROLE_MEDECIN');
         if (!$isAdmin && !$isMedecin) {
             $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas modifer la consultation.');
-            return $this->redirectToRoute('consult_show', ['id' => $consultation->getId()], Response::HTTP_SEE_OTHER);        
+            return $this->redirectToRoute('consult_show', ['id' => $consultation->getId()], Response::HTTP_SEE_OTHER);
         }
 
         if ($form->isSubmitted() && $form->isValid()) {

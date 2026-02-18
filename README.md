@@ -127,6 +127,13 @@
 **QUESTION 16 (AMGHAR Gassien)**
 
 - Création du contrôleur `Home` via la commande `symfony console make:controller` pour une page d'accueil accessible à l'URL racine (`/`).
+- Ajout de `symfony console import:map:require boostrap` afin de récupérer la dépendance bootstrap
 - Modification de l'ensemble des templates Twig afin d'améliorer l'esthétique du site.
 - Amélioration du template `base.html.twig` qui sert de base à tous les autres templates.
 - Modification des redirections pour que le bouton principal de la navbar renvoie vers l'URL racine (`/`).
+
+**QUESTION 17 (BODIN Virgile)**
+
+- Création d'un Paginator dans les repository de Consultation et Traitement en se basant sur la documentation `https://symfony.com/doc/current/the-fast-track/en/10-twig.html#paginating-the-comments`
+- Modification des Controller de Consultation et Traitement afin de retourner le paginator aux templates
+- Modification des templates pour y incorporer les paginators

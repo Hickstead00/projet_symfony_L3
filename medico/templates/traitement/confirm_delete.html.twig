@@ -13,10 +13,9 @@
         </p>
 
         <div class="d-flex gap-2 align-items-center">
-            {# On inclut le formulaire de suppression (le bouton Oui) #}
+
             {{ include('traitement/_delete_form.html.twig') }}
 
-            {# Le bouton Annuler avec le style gris cohérent #}
             <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}" class="btn btn-secondary">
                 Annuler
             </a>
