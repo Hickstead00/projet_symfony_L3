@@ -8,10 +8,6 @@
     <table class="table">
         <tbody>
             <tr>
-                <th>Id</th>
-                <td>{{ traitement.id }}</td>
-            </tr>
-            <tr>
                 <th>Medicament</th>
                 <td>{{ traitement.medicament }}</td>
             </tr>
@@ -32,16 +28,18 @@
                 <td>{{ traitement.dosage }}</td>
             </tr>
             <tr>
-                <th>Instructions_posologie</th>
+                <th>Instructions posologie</th>
                 <td>{{ traitement.instructionsPosologie }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}">back to list</a>
+    <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}">Retour a la liste</a>
 
-    <a href="{{ path('app_traitement_edit', {'n': consultation.id, 'id': traitement.id}) }}">edit</a>
+    {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_traitement_edit', {'n': consultation.id, 'id': traitement.id}) }}">Modifer</a>
 
     <a href="{{ path('app_traitement_confirm_delete', {'n': consultation.id, 'id': traitement.id}) }}">Supprimer</a>
+    {% endif %}
 
 {% endblock %}

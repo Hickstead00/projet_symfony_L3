@@ -3,9 +3,9 @@
 {% block title %}New Traitement{% endblock %}
 
 {% block body %}
-    <h1>Create new Traitement</h1>
+    <h1>Creer un nouveau traitement</h1>
 
     {{ include('traitement/_form.html.twig') }}
 
-    <a href="{{ path('app_traitement_index',{'n':consultation.id}) }}">back to list</a>
+    <a href="{{ path('app_traitement_index',{'n':consultation.id}) }}">Retour a la liste</a>
 {% endblock %}

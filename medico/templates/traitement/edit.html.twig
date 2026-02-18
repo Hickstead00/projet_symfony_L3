@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Traitement{% endblock %}
+{% block title %}Modification Traitement{% endblock %}
 
 {% block body %}
-    <h1>Edit Traitement</h1>
+    <h1>Modification du Traitement</h1>
 
-    {{ include('traitement/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('traitement/_form.html.twig', {'button_label': 'Sauvegarder'}) }}
 
-    <a href="{{ path('app_traitement_index', {'n':consultation.id}) }}">back to list</a>
+    <a href="{{ path('app_traitement_index', {'n':consultation.id}) }}">Retour a la liste</a>
 
-    {{ include('traitement/_delete_form.html.twig') }}
+    
 {% endblock %}

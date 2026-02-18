@@ -16,15 +16,19 @@
     <p><strong>Patient :</strong>
         {% if consultation.patient %}
         {{ consultation.patient.nom}} |{{consultation.patient.prenom }}
+        {% if is_granted('ROLE_ADMIN') %}
         <form method="post" action="{{ path('app_user_delete', {'id': consultation.patient.id}) }}" onsubmit="return confirm('supprimer user?');">
             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ consultation.patient.id) }}">
             <button>Supprimer le Patient</button>
         </form>
         </form>
         {%endif%}
+        {%endif%}
     </p>
+    {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
     <a href="{{ path('app_consult_confirm_delete',{'id':consultation.id} )}}">Supprimer</a>
     <a href="{{ path('app_consult_edit', {'id':consultation.id}) }}">Modifier</a>
+    {%endif%}
     <a href="{{ path('app_consult_index')}}">Retour Menu</a>
     <a href="{{ path('app_traitement_index', {'n' : consultation.id }) }}">Traitements</a>
 {% endblock %}

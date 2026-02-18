@@ -115,3 +115,11 @@
 - Ajout dans les templates de la visualisations du patient et medecin lié à la consultation
 - Ajout de la fonctionnalité de suppréssion du user de la consultation dans le show pour tester le delete en cascade
 - Modif du form + _toString dans User
+
+**QUESTION 15 (GOMES CARDOSO Rui Pedro)**
+
+- Implémentation de vérifications strictes dans le controleur avec des testes sur les roles avec une variable 'isTOTO' (vérification que l'utilisateur est bien l'auteur de la consultation/traitement) pour sécuriser les routes
+- Ajout dans les page twig du moyen de vérifications pour ne plus afficher les button selon les roles `{% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}`
+- Changement en Francais des page twig de traitement générer par CRUD
+- Quelque modification dans les Form pour plus pouvoir chosir le medecin de la consultation quand il la crée + que le traitement soit mis auto au patient de la consultation    sans pouvoir chosiri
+- Remplacement des exceptions brutes par des messages Flash `addFlash` 

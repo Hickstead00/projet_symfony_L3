@@ -17,21 +17,46 @@ final class ConsultController extends AbstractController
     public function show(int $id, ConsultationRepository $repository): Response
     {
         $consultation = $repository->find($id);
+        $user = $this->getUser();
+
 
         if (!$consultation) {
-            throw $this->createNotFoundException('Consultation non trouvée !');
+            $this->addFlash('danger', 'Consultation non trouvée !');
+            return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);   
         }
+
+        
+        $isAdmin = $this->isGranted('ROLE_ADMIN'); 
+        $isMedecin = ($consultation->getMedecin() === $user); 
+        $isPatient = ($consultation->getPatient() === $user); 
+
+        
+        if (!$isAdmin && !$isMedecin && !$isPatient) {
+            $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas voir cette consultation.');
+            return $this->redirectToRoute('app_consult_index');
+        }
+
 
         return $this->render('consult/show.html.twig', [
             'consultation' => $consultation,
         ]);
     }
 
-     #[Route('/consults', name:'app_consult_index' ,methods: ['GET'])]
+    #[Route('/consults', name:'app_consult_index' ,methods: ['GET'])]
     public function index(ConsultationRepository $repository): Response
     {
+        $user = $this->getUser();
+        $consultations = [];
+        if ($this->isGranted('ROLE_ADMIN')){
+            $consultations = $repository->findAll();
+        } elseif ($this->isGranted('ROLE_MEDECIN')){
+            $consultations = $repository->findBy(['medecin' => $user]);
+        } elseif ($this->isGranted('ROLE_PATIENT')){
+            $consultations = $repository->findBy(['patient' => $user]);
+        }
+
         return $this -> render('consult/index.html.twig', [
-            'consult' => $repository->findAll(),
+            'consult' => $consultations,
         ]);
     }
 
@@ -42,8 +67,17 @@ final class ConsultController extends AbstractController
         $form = $this->createForm(ConsultationType::class, $consultation);
         $form->handleRequest($request);
 
+        $user = $this->getUser();
+        $isAdmin = $this->isGranted('ROLE_ADMIN');
+        $isMedecin = $this->isGranted('ROLE_MEDECIN');
+        if (!$isAdmin && !$isMedecin) {
+            $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas creer de consultation.');
+            return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);
+        }
+
         if ($form->isSubmitted() && $form->isValid()){
             $consultation->setDate(new \DateTime());
+            $consultation->setMedecin($user);
 
             $entityManager->persist($consultation);
             $entityManager->flush();
@@ -57,7 +91,7 @@ final class ConsultController extends AbstractController
         ]);
 
      }
-     #[Route('/{id}/del', name: 'app_consult_delete', methods: ['POST'])]
+    #[Route('/{id}/del', name: 'app_consult_delete', methods: ['POST'])]
     public function delete(Request $request, Consultation $consultation, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$consultation->getId(), $request->getPayload()->getString('_token'))) {
@@ -68,9 +102,16 @@ final class ConsultController extends AbstractController
     return $this->redirectToRoute('app_consult_index', [], Response::HTTP_SEE_OTHER);
 
     }
-    #[Route('/{id}/delete', name: 'app_consult_confirm_delete', methods: ['GET'])]
+    #[Route('/consults/{id}/delete', name: 'app_consult_confirm_delete', methods: ['GET'])]
     public function confirmDelete(Consultation $consultation): Response
     {
+        $user = $this->getUser();
+        $isAdmin = $this->isGranted('ROLE_ADMIN');
+        $isMedecin = $this->isGranted('ROLE_MEDECIN');
+        if (!$isAdmin && !$isMedecin) {
+            $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas supprimmer la consulation.');
+            return $this->redirectToRoute('consult_show', ['id' => $consultation->getId()], Response::HTTP_SEE_OTHER);        
+        }
         return $this->render('consult/confirm_delete.html.twig',[
             'consultation' => $consultation
         ]);
@@ -82,6 +123,14 @@ final class ConsultController extends AbstractController
     {
         $form = $this->createForm(ConsultationType::class, $consultation);
         $form->handleRequest($request);
+        
+        $user = $this->getUser();
+        $isAdmin = $this->isGranted('ROLE_ADMIN');
+        $isMedecin = $this->isGranted('ROLE_MEDECIN');
+        if (!$isAdmin && !$isMedecin) {
+            $this->addFlash('danger', 'Accès refusé : Vous ne pouvez pas modifer la consultation.');
+            return $this->redirectToRoute('consult_show', ['id' => $consultation->getId()], Response::HTTP_SEE_OTHER);        
+        }
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();

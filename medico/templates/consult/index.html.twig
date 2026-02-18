@@ -5,6 +5,9 @@
 {% block body %}
 
     <h1>Consultations</h1>
+    {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_MEDECIN') %}
+        <a href="{{ path('app_consult_new') }}">Créer une consultation</a>
+    {% endif %}
     <table class="table">
     <thead>
         <tr>
@@ -21,8 +24,11 @@
             <td> {{ c.description|slice(0, 20) }}</td>
             <td>
                 <a href="{{ path('consult_show',{'id': c.id} )}}">Consulation détaillée</a>
+                
+                {% if is_granted('ROLE_ADMIN') or app.user == c.medecin %}
                 <a href="{{ path('app_consult_edit', {'id':c.id}) }}">Modifier</a>
                 <a href="{{ path('app_consult_confirm_delete',{'id':c.id} )}}">Supprimer</a>
+                {% endif %}
             </td>
         </tr>
     {% endfor %}

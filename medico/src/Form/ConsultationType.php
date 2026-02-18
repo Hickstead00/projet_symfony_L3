@@ -40,18 +40,8 @@ class ConsultationType extends AbstractType
             ->add('patient',EntityType::class, [
                 'class'=> User::class,
             ]
-            )
-            ->add('medecin', EntityType::class, [
-                'class' => User::class,
-                'label' => 'Médecin',
-                'choice_label' => 'nom',
-                'query_builder' => function (UserRepository $er) {
-            return $er->createQueryBuilder('u')
-                ->andWhere('u.roles LIKE :role')
-                ->setParameter('role', '%ROLE_MEDECIN%')
-                ->orderBy('u.nom', 'ASC');
-    },
-]);
+            );
+
     }
     public function configureOptions(OptionsResolver $resolver): void
     {

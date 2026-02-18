@@ -21,10 +21,6 @@ class TraitementType extends AbstractType
             ->add('duree')
             ->add('dosage')
             ->add('instructions_posologie')
-            ->add('consultation', EntityType::class, [
-                'class' => Consultation::class,
-                'choice_label' => 'id',
-            ])
         ;
     }
 
