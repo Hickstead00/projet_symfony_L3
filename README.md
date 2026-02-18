@@ -137,3 +137,10 @@
 - Création d'un Paginator dans les repository de Consultation et Traitement en se basant sur la documentation `https://symfony.com/doc/current/the-fast-track/en/10-twig.html#paginating-the-comments`
 - Modification des Controller de Consultation et Traitement afin de retourner le paginator aux templates
 - Modification des templates pour y incorporer les paginators
+
+**QUESTION 18 (FAURE--BIGNOLAS GUERRIC)**
+
+- Modification du Controller menu pour récupérer l'integralité des user de roles patients, et les patients du medecin connecté
+- Ajout dans UserRepository de la fonction findByRole sur base de la fonction donnée par symfony
+- Ajout dans le twig du menu home pour l'affichage des patients, et possibilitté de supprimer si admin
+

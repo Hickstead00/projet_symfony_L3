@@ -35,15 +35,15 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
 
         /**
          * @return User[] Returns an array of User objects         */
-//        public function findByRole($role): array
-//        {
-//            return $this->createQueryBuilder('u')
-//                ->andWhere('u.roles LIKE :val')
-//                ->setParameter('val','%"'.$role.'%"')
-       //         ->getQuery()
-     //           ->getResult()
-   //         ;
- //      }
+        public function findByRole($role): array
+        {
+           return $this->createQueryBuilder('u')
+                ->andWhere('u.roles LIKE :val')
+                ->setParameter('val','%'.$role.'%')
+                ->getQuery()
+                ->getResult()
+            ;
+       }
 
     //    public function findOneBySomeField($value): ?User
     //    {
