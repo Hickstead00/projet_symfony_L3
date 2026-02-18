@@ -1,13 +1,23 @@
 {% extends 'base.html.twig' %}
 {%block title%}Confirmation{%endblock%}
 {% block body %}
-<h1>Supprimer la consultation ?</h1>
-<p>Êtes-vous sûr de vouloir supprimer {{ consultation.description }} ?</p>
+<div class="container mt-4">
+    <div class="card p-4 shadow-sm border-0">
+        <h1 class="h3 mb-3 text-danger">Supprimer la consultation ?</h1>
 
-<form method="post" action="{{ path('app_consult_delete', {'id': consultation.id}) }}">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ consultation.id) }}">
-    <button>Oui, supprimer</button>
-</form>
+        <p class="mb-4">
+            Êtes-vous sûr de vouloir supprimer :
+            <span class="fw-bold">{{ consultation.description }}</span> ?
+        </p>
 
-<a href="{{ path('app_consult_index') }}">Annuler</a>
+        <div class="d-flex gap-2">
+            <form method="post" action="{{ path('app_consult_delete', {'id': consultation.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ consultation.id) }}">
+                <button class="btn btn-danger">Oui, supprimer</button>
+            </form>
+
+            <a href="{{ path('app_consult_index') }}" class="btn btn-secondary">Annuler</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

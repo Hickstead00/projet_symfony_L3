@@ -1,3 +1,17 @@
 body {
-    background-color: skyblue;
+    background-color:rgb(11, 156, 161);
+    color:white;
+    margin: 0;
 }
+
+navbar {
+    margin-bottom: 0 !important;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+

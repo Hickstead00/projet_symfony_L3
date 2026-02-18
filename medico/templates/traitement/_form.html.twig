@@ -1,4 +1,14 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Enregistrer') }}</button>
-{{ form_end(form) }}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">{{ title|default('Ajouter un traitement') }}</h1>
+        <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}"
+            class="btn btn-outline-dark shadow-sm">Retour à la liste</a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-success mt-3">{{ button_label|default('Enregistrer') }}</button>
+        {{ form_end(form) }}
+    </div>
+</div>

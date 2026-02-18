@@ -3,43 +3,49 @@
 {% block title %}Traitement{% endblock %}
 
 {% block body %}
-    <h1>Traitement</h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Medicament</th>
-                <td>{{ traitement.medicament }}</td>
-            </tr>
-            <tr>
-                <th>Quantite</th>
-                <td>{{ traitement.quantite }}</td>
-            </tr>
-            <tr>
-                <th>Contenant</th>
-                <td>{{ traitement.contenant }}</td>
-            </tr>
-            <tr>
-                <th>Duree</th>
-                <td>{{ traitement.duree }}</td>
-            </tr>
-            <tr>
-                <th>Dosage</th>
-                <td>{{ traitement.dosage }}</td>
-            </tr>
-            <tr>
-                <th>Instructions posologie</th>
-                <td>{{ traitement.instructionsPosologie }}</td>
-            </tr>
-        </tbody>
-    </table>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Détails du Traitement</h1>
+        <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}"
+            class="btn btn-outline-dark shadow-sm">Retour à la liste</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <tbody>
+                    <tr>
+                        <th class="ps-4 py-3 bg-light" style="width: 30%;">Médicament</th>
+                        <td class="fw-bold">{{ traitement.medicament }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4 py-3 bg-light">Quantité / Contenant</th>
+                        <td>{{ traitement.quantite }} {{ traitement.contenant }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4 py-3 bg-light">Durée</th>
+                        <td>{{ traitement.duree }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4 py-3 bg-light">Dosage</th>
+                        <td>{{ traitement.dosage }}</td>
+                    </tr>
+                    <tr>
+                        <th class="ps-4 py-3 bg-light">Instructions posologie</th>
+                        <td class="text-muted">{{ traitement.instructionsPosologie }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}">Retour a la liste</a>
-
-    {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
-    <a href="{{ path('app_traitement_edit', {'n': consultation.id, 'id': traitement.id}) }}">Modifer</a>
-
-    <a href="{{ path('app_traitement_confirm_delete', {'n': consultation.id, 'id': traitement.id}) }}">Supprimer</a>
-    {% endif %}
-
+        {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
+        <div class="card-footer bg-white p-3 d-flex gap-2">
+            <a href="{{ path('app_traitement_edit', {'n': consultation.id, 'id': traitement.id}) }}"
+                class="btn btn-warning btn-sm">Modifier</a>
+            <a href="{{ path('app_traitement_confirm_delete', {'n': consultation.id, 'id': traitement.id}) }}"
+                class="btn btn-danger btn-sm">Supprimer</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

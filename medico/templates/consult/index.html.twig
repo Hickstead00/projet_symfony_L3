@@ -1,38 +1,54 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Listes des consultations {% endblock %}
+{% block title %}Listes des consultations{% endblock %}
 
 {% block body %}
 
-    <h1>Consultations</h1>
-    {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_MEDECIN') %}
-        <a href="{{ path('app_consult_new') }}">Créer une consultation</a>
-    {% endif %}
-    <table class="table">
-    <thead>
-        <tr>
-            <th>Age</th>
-            <th>Date</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-    {% for c in consult %}
-        <tr>
-            <td> {{c.age}} </td>
-            <td> {{c.date | date('d/m/Y')}} </td>
-            <td> {{ c.description|slice(0, 20) }}</td>
-            <td>
-                <a href="{{ path('consult_show',{'id': c.id} )}}">Consulation détaillée</a>
-                
-                {% if is_granted('ROLE_ADMIN') or app.user == c.medecin %}
-                <a href="{{ path('app_consult_edit', {'id':c.id}) }}">Modifier</a>
-                <a href="{{ path('app_consult_confirm_delete',{'id':c.id} )}}">Supprimer</a>
-                {% endif %}
-            </td>
-        </tr>
-    {% endfor %}
-    </tbody>
-    </table>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Consultations</h1>
+
+        {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_MEDECIN') %}
+        <a href="{{ path('app_consult_new') }}" class="btn btn-outline-dark shadow-sm">Créer une consultation</a>
+        {% endif %}
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" style="table-layout: fixed;">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th class="py-3 ps-4" style="width: 10%;">Âge</th>
+                        <th class="py-3" style="width: 15%;">Date</th>
+                        <th class="py-3" style="width: 40%;">Description</th>
+                        <th class="py-3 text-end pe-4" style="width: 35%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in consult %}
+                    <tr class="align-middle">
+                        <td class="ps-4 text-secondary">{{ c.age }} ans</td>
+                        <td class="fw-bold">{{ c.date|date('d/m/Y') }}</td>
+                        <td><span class="text-muted">{{ c.description|slice(0, 20) }}...</span></td>
+                        <td class="text-end pe-4">
+                            <div class="d-flex justify-content-end gap-1">
+                                <a href="{{ path('consult_show', {'id': c.id}) }}"
+                                    class="btn btn-sm btn-dark">Consultation détaillée</a>
+
+                                {% if is_granted('ROLE_ADMIN') or app.user == c.medecin %}
+                                <a href="{{ path('app_consult_edit', {'id': c.id}) }}"
+                                    class="btn btn-sm btn-warning">Modifier</a>
+                                <a href="{{ path('app_consult_confirm_delete', {'id': c.id}) }}"
+                                    class="btn btn-sm btn-danger">Supprimer</a>
+                            </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div> {# fin table-responsive #}
+    </div> {# fin card #}
+</div> {# fin container-fluid #}
 
 {% endblock %}

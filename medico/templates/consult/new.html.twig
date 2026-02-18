@@ -2,7 +2,5 @@
 {% block title %}Ajouter une consultation{% endblock %}
 
 {% block body %}
-    <h1>Ajouter une consultation</h1>
-    {{ include('consult/_form.html.twig') }}
-    <a href="{{ path('app_consult_index') }}">Retour à la liste</a>
+{{ include('consult/_form.html.twig') }}
 {% endblock %}

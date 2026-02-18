@@ -3,32 +3,56 @@
 {% block title %}Consultation #{{ consultation.id }}{% endblock %}
 
 {% block body %}
-    <h1>Consultation #{{ consultation.id }}</h1>
 
-    <p><strong>Âge du patient :</strong> {{ consultation.age }} ans</p>
-    <p><strong>Date :</strong> {{ consultation.date|date('d/m/Y') }}</p>
-    <p><strong>Description :</strong> {{ consultation.description }}</p>
-    <p><strong>Medecin :</strong>
-        {% if consultation.medecin %}
-        {{ consultation.medecin.nom}} |{{ consultation.medecin.prenom }}
-        {%endif%}
-    </p>
-    <p><strong>Patient :</strong>
-        {% if consultation.patient %}
-        {{ consultation.patient.nom}} |{{consultation.patient.prenom }}
-        {% if is_granted('ROLE_ADMIN') %}
-        <form method="post" action="{{ path('app_user_delete', {'id': consultation.patient.id}) }}" onsubmit="return confirm('supprimer user?');">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ consultation.patient.id) }}">
-            <button>Supprimer le Patient</button>
-        </form>
-        </form>
-        {%endif%}
-        {%endif%}
-    </p>
-    {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
-    <a href="{{ path('app_consult_confirm_delete',{'id':consultation.id} )}}">Supprimer</a>
-    <a href="{{ path('app_consult_edit', {'id':consultation.id}) }}">Modifier</a>
-    {%endif%}
-    <a href="{{ path('app_consult_index')}}">Retour Menu</a>
-    <a href="{{ path('app_traitement_index', {'n' : consultation.id }) }}">Traitements</a>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Consultation #{{ consultation.id }}</h1>
+        <a href="{{ path('app_consult_index') }}" class="btn btn-outline-dark shadow-sm">Retour à la liste</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" style="table-layout: fixed;">
+                <tbody>
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold" style="width: 20%;">Âge du patient</td>
+                        <td>{{ consultation.age }} ans</td>
+                    </tr>
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold">Date</td>
+                        <td>{{ consultation.date|date('d/m/Y') }}</td>
+                    </tr>
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold">Description</td>
+                        <td>{{ consultation.description }}</td>
+                    </tr>
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold">Patient</td>
+                        <td>
+                            {% if consultation.patient %}
+                            {{ consultation.patient.nom }} {{ consultation.patient.prenom }}
+                            {% if is_granted('ROLE_ADMIN') %}
+                            <form method="post" action="{{ path('app_user_delete', {'id': consultation.patient.id}) }}"
+                                onsubmit="return confirm('Supprimer ce patient ?');" class="d-inline ms-2">
+                                <input type="hidden" name="_token"
+                                    value="{{ csrf_token('delete' ~ consultation.patient.id) }}">
+                                <button class="btn btn-sm btn-danger">Supprimer le patient</button>
+                            </form>
+                            {% endif %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="d-flex gap-2 mt-4">
+        {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('app_consult_edit', {'id': consultation.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+        <a href="{{ path('app_consult_confirm_delete', {'id': consultation.id}) }}"
+            class="btn btn-sm btn-danger">Supprimer</a>
+        {% endif %}
+        <a href="{{ path('app_traitement_index', {'n': consultation.id}) }}" class="btn btn-sm btn-dark">Traitements</a>
+    </div>
+</div>
 {% endblock %}

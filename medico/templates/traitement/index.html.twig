@@ -1,48 +1,65 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Traitement{% endblock %}
+{% block title %}Traitements{% endblock %}
 
 {% block body %}
-    <h1>Traitement</h1>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Traitements</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Medicament</th>
-                <th>Quantite</th>
-                <th>Contenant</th>
-                <th>Duree</th>
-                <th>Dosage</th>
-                <th>Instructions posologie</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for traitement in traitements %}
-            <tr>
-                <td>{{ traitement.medicament }}</td>
-                <td>{{ traitement.quantite }}</td>
-                <td>{{ traitement.contenant }}</td>
-                <td>{{ traitement.duree }}</td>
-                <td>{{ traitement.dosage }}</td>
-                <td>{{ traitement.instructionsPosologie }}</td>
-                <td>
-                    <a href="{{ path('app_traitement_show', {'n': consultation.id,'id': traitement.id}) }}">Traitement détaillée</a>
-                    {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
-                    <a href="{{ path('app_traitement_edit', {'n': consultation.id,'id': traitement.id}) }}">Modifer</a>
-                    <a href="{{ path('app_traitement_confirm_delete', {'n': consultation.id, 'id': traitement.id}) }}">Supprimer</a>
-                    {%endif%}
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">Aucun traitement trouvé</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
-    <a href="{{ path('app_traitement_new', {'n': consultation.id}) }}">Nouveau traitement</a>
-    {%endif%}
-    <a href="{{ path('consult_show', {'id': consultation.id })}}">Consultation</a>
+        <div class="d-flex gap-2">
+            {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_traitement_new', {'n': consultation.id}) }}"
+                class="btn btn-outline-dark shadow-sm">Nouveau traitement</a>
+            {% endif %}
+            <a href="{{ path('consult_show', {'id': consultation.id })}}" class="btn btn-outline-dark shadow-sm">Retour
+                Consultation</a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th class="py-3 ps-4">Médicament</th>
+                        <th class="py-3">Quantité</th>
+                        <th class="py-3">Durée</th>
+                        <th class="py-3">Dosage</th>
+                        <th class="py-3">Posologie</th>
+                        <th class="py-3 text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for traitement in traitements %}
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold">{{ traitement.medicament }}</td>
+                        <td>{{ traitement.quantite }} {{ traitement.contenant }}</td>
+                        <td>{{ traitement.duree }}</td>
+                        <td><span class="text-muted">{{ traitement.dosage }}</span></td>
+                        <td><span class="text-muted">{{ traitement.instructionsPosologie }}</span></td>
+                        <td class="text-end pe-4">
+                            <div class="d-flex justify-content-end gap-1">
+                                <a href="{{ path('app_traitement_show', {'n': consultation.id,'id': traitement.id}) }}"
+                                    class="btn btn-sm btn-dark">Détails</a>
+
+                                {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
+                                <a href="{{ path('app_traitement_edit', {'n': consultation.id,'id': traitement.id}) }}"
+                                    class="btn btn-sm btn-warning">Modifier</a>
+                                <a href="{{ path('app_traitement_confirm_delete', {'n': consultation.id, 'id': traitement.id}) }}"
+                                    class="btn btn-sm btn-danger">Supprimer</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">Aucun traitement trouvé</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}

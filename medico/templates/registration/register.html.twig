@@ -3,12 +3,24 @@
 {% block title %}Créer un compte{% endblock %}
 
 {% block body %}
-    <h1>Créer un compte</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
 
-    {{ form_start(registrationForm) }}
-    {{ form_widget(registrationForm) }}
-    <button type="submit">Créer un compte</button>
-    {{ form_end(registrationForm) }}
+            <div class="text-center mb-4">
+                <h1 class="h3 fw-bold">Créer un compte</h1>
+            </div>
 
-    <p><a href="{{ path('app_login') }}">Déjà un compte ? Se connecter</a></p>
-{% endblock %}
+            <div class="card border-0 shadow-sm p-4">
+                {{ form_start(registrationForm) }}
+                <div class="mb-3"></div>
+                {{ form_widget(registrationForm) }}
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100 shadow-sm mt-2">Créer un compte</button>
+            {{ form_end(registrationForm) }}
+
+            <div class="text-center">
+                <p><a href="{{ path('app_login') }}" class="fw-bold text-dark">Déjà un compte ? Se connecter</a></p>
+            </div>
+            {% endblock %}
