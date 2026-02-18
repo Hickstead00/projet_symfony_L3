@@ -34,6 +34,26 @@ class ConsultationRepository extends ServiceEntityRepository
         return new Paginator($qb->getQuery());
     }
 
+    public function searchByMedecin($medecin, ?string $texte = null, ?string $date = null)
+       {
+        $qb = $this->createQueryBuilder('c')
+            ->leftJoin('c.patient', 'p') 
+            ->where('c.medecin = :medecin') 
+            ->setParameter('medecin', $medecin)
+            ->orderBy('c.date', 'DESC');
+
+            if ($texte) {
+                $qb->andWhere('p.nom LIKE :val OR p.prenom LIKE :val OR p.ssn LIKE :val')
+                ->setParameter('val', '%' . $texte . '%');
+            }
+            if ($date) {
+                
+                $qb->andWhere('c.date LIKE :dateVal')
+                ->setParameter('dateVal', $date . '%'); 
+            }
+            return $qb->getQuery()->getResult();
+        }
+
 
     //    /**
     //     * @return Consultation[] Returns an array of Consultation objects

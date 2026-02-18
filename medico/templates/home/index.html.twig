@@ -9,7 +9,6 @@
     </div>
 
     <div class="row justify-content-center g-4">
-        {# Carte Consultations #}
         <div class="col-md-5">
             <div class="card h-100 border-0 shadow-sm p-4 text-center d-flex flex-column">
                 <div class="mb-3">
@@ -23,7 +22,6 @@
             </div>
         </div>
 
-        {# Carte Nouveau #}
         {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
         <div class="col-md-5">
             <div class="card h-100 border-0 shadow-sm p-4 text-center d-flex flex-column">
@@ -38,54 +36,70 @@
             </div>
         </div>
         {% endif %}
-        {%if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
+
+        {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
         <div class="col-md-5">
             <div class="card h-100 border-0 shadow-sm p-4 text-center d-flex flex-column">
                 <div class="mb-3">
-                    <i class="bi bi-person-lines-fill fs-1 text-dark"></i>
+                    <i class="bi bi-people-fill fs-1 text-dark"></i>
                 </div>
                 <h2 class="h4">Patients</h2>
-                <div class="flex-grow-1">
-                    <p class="text-muted small">Liste complète de vos patients.</p>
+                <div class="mb-3">
+                    <p class="text-muted small mb-2">Liste de vos patients.</p>
+                    
+                    {% if is_granted('ROLE_MEDECIN') %}
+                    <form method="get" action="{{ path('app_home') }}">
+                        <div class="input-group input-group-sm">
+                            <input type="text" name="q" class="form-control" 
+                                   placeholder="Rechercher..." 
+                                   value="{{ searchQuery|default('') }}">
+                            <button class="btn btn-outline-secondary" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                            {% if searchQuery is defined and searchQuery %}
+                                <a href="{{ path('app_home') }}" class="btn btn-outline-danger">X</a>
+                            {% endif %}
+                        </div>
+                    </form>
+                    {% endif %}
                 </div>
-                {%if is_granted('ROLE_ADMIN')%}
-                {%if patientsAdmin is empty%}
-                <p class="text-warning">Il n'y a aucun patient.</p>
-                {%else%}
-                    <ul class="list-group list-group-flush text-start">
-                            {% for patientA in patientsAdmin %}
-                                <li class="list-group-item">
-                                    {{ patientA.nom }} {{ patientA.prenom }}
-                                    <form method="post" action="{{ path('app_user_delete', {'id': patientA.id}) }}"
-                                onsubmit="return confirm('Supprimer ce patient ?');" class="d-inline ms-2">
-                                <input type="hidden" name="_token"
-                                    value="{{ csrf_token('delete' ~ patientA.id) }}">
-                                <button class="btn btn-sm btn-danger">Supprimer le patient</button>
-                            </form>
-                                </li>
-                            {% endfor %}
-                        </ul>
-                {% endif %}
-                {%else%}
-                {%if patients is empty%}
-                <p class="text-warning">Vous n'avez aucun patient.</p>
-                {%else%}
-                    <ul class="list-group list-group-flush text-start">
-                            {% for patient in patients %}
-                                <li class="list-group-item">
-                                    {{ patient.nom }} {{ patient.prenom }}
-                                    
-                                </li>
-                            {% endfor %}
-                        </ul>
-                {% endif %}
-                
-                {%endif%}
 
+                <div class="flex-grow-1 text-start overflow-auto" style="max-height: 250px;">
+                {% if is_granted('ROLE_ADMIN') %}
+                    {% if patientsAdmin is empty %}
+                        <p class="text-warning text-center mt-3">Aucun patient trouvé.</p>
+                    {% else %}
+                        <ul class="list-group list-group-flush">
+                            {% for patientA in patientsAdmin %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <span>{{ patientA.nom }} {{ patientA.prenom }}</span>
+                                    <form method="post" action="{{ path('app_user_delete', {'id': patientA.id}) }}"
+                                          onsubmit="return confirm('Supprimer ce patient ?');" class="d-inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ patientA.id) }}">
+                                        <button class="btn btn-sm btn-outline-danger py-0" style="font-size: 0.8rem;">Supprimer</button>
+                                    </form>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                
+                {% else %}
+                    {% if patients is empty %}
+                        <p class="text-warning text-center mt-3">Aucun patient trouvé.</p>
+                    {% else %}
+                        <ul class="list-group list-group-flush">
+                            {% for patient in patients %}
+                                <li class="list-group-item px-0">
+                                    {{ patient.nom }} {{ patient.prenom }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endif %}
                 </div>
             </div>
         </div>
-        {%endif%}
+        {% endif %}
     </div>
 </div>
 {% endblock %}

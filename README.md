@@ -144,3 +144,9 @@
 - Ajout dans UserRepository de la fonction findByRole sur base de la fonction donnée par symfony
 - Ajout dans le twig du menu home pour l'affichage des patients, et possibilitté de supprimer si admin
 
+**QUESTION 19 (GOMES CARDOSO Rui Pedro)**
+
+- Ajout dans les fichier Repository de méthode pour recuperer des element avec une 'createQueryBuilder'
+- Mise a jour des controleur pour récupérer ce que l'utilisateur tape
+- Ajout dans les page twig des élément pour voir la barre de recherche 
+

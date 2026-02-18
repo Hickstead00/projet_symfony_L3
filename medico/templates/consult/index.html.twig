@@ -13,6 +13,30 @@
         {% endif %}
     </div>
 
+    {% if is_granted('ROLE_MEDECIN') %}
+    <div class="card border-0 shadow-sm mb-4 bg-light">
+        <div class="card-body">
+            <form method="get" action="{{ path('app_consult_index') }}" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label small text-muted">Recherche (Nom, Prénom, Sécu)</label>
+                    <input type="text" name="q" class="form-control" 
+                            value="{{ searchTexte|default('') }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small text-muted">Date</label>
+                    <input type="date" name="date" class="form-control" 
+                           value="{{ searchDate|default('') }}">
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">Filtrer</button>
+                    <a href="{{ path('app_consult_index') }}" class="btn btn-outline-secondary">Effacer</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+
     <div class="card border-0 shadow-sm">
         <div class="table-responsive">
             <table class="table table-hover mb-0" style="table-layout: fixed;">
@@ -33,29 +57,37 @@
                         <td class="text-end pe-4">
                             <div class="d-flex justify-content-end gap-1">
                                 <a href="{{ path('consult_show', {'id': c.id}) }}"
-                                    class="btn btn-sm btn-dark">Consultation détaillée</a>
+                                   class="btn btn-sm btn-dark">Consultation détaillée</a>
 
                                 {% if is_granted('ROLE_ADMIN') or app.user == c.medecin %}
                                 <a href="{{ path('app_consult_edit', {'id': c.id}) }}"
-                                    class="btn btn-sm btn-warning">Modifier</a>
+                                   class="btn btn-sm btn-warning">Modifier</a>
                                 <a href="{{ path('app_consult_confirm_delete', {'id': c.id}) }}"
-                                    class="btn btn-sm btn-danger">Supprimer</a>
+                                   class="btn btn-sm btn-danger">Supprimer</a>
+                                {% endif %}
                             </div>
-                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">
+                            Aucune consultation trouvée.
                         </td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-    </div>
+    </div>  
     <div class="d-flex justify-content-center gap-3 mt-4">
         {% if previous >= 0 %}
-            <a href="{{ path('app_consult_index', {offset: previous}) }}" class="btn btn-outline-dark">« Précédent</a>
+            <a href="{{ path('app_consult_index', { offset: previous, q: searchTexte, date: searchDate }) }}" 
+               class="btn btn-outline-dark">« Précédent</a>
         {% endif %}
 
-        {% if next < consult|length %}
-            <a href="{{ path('app_consult_index', {offset: next}) }}" class="btn btn-outline-dark">Suivant »</a>
+        {% if next < consult|length %} 
+            <a href="{{ path('app_consult_index', { offset: next, q: searchTexte, date: searchDate }) }}" 
+               class="btn btn-outline-dark">Suivant »</a>
         {% endif %}
     </div>
 </div>

@@ -48,10 +48,17 @@ final class ConsultController extends AbstractController
         $user = $this->getUser();
         $offset = max(0, $request->query->getInt('offset', 0));
 
+        $searchTexte = $request->query->get('q'); 
+        $searchDate = $request->query->get('date'); 
+
         if ($this->isGranted('ROLE_ADMIN')){
             $paginator = $repository->getConsultationPaginator($offset);
         } elseif ($this->isGranted('ROLE_MEDECIN')){
-            $paginator = $repository->getConsultationPaginator($offset, ['medecin' => $user]);
+            if ($searchTexte || $searchDate) {
+                $paginator = $repository->searchByMedecin($user, $searchTexte, $searchDate);
+            } else {
+                $paginator = $repository->getConsultationPaginator($offset, ['medecin' => $user]);
+            }
         } elseif ($this->isGranted('ROLE_PATIENT')){
             $paginator = $repository->getConsultationPaginator($offset, ['patient' => $user]);
         }
@@ -60,6 +67,8 @@ final class ConsultController extends AbstractController
             'consult' => $paginator,
             'previous' => $offset - ConsultationRepository::ITEMS_PER_PAGE,
             'next' => min(count($paginator), $offset + ConsultationRepository::ITEMS_PER_PAGE),
+            'searchTexte' => $searchTexte,
+            'searchDate' => $searchDate
         ]);
     }
 
