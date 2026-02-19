@@ -30,11 +30,28 @@ final class TraitementController extends AbstractController
         }
 
         $offset = max(0, $request->query->getInt('offset', 0));
+        $filtre = $request->query->get('filtre', 'tous');
         $paginator = $traitementRepository->getTraitementPaginator($offset, ['consultation' => $n]);
 
+        if ($isPatient && $filtre !== 'tous') {
+            $traitementsFiltres = [];
+            foreach ($paginator as $traitement) {
+                if ($filtre === 'encours' && $traitement->isEnCours()) {
+                    $traitementsFiltres[] = $traitement;
+                } elseif ($filtre === 'termines' && $traitement->isTermine()) {
+                    $traitementsFiltres[] = $traitement;
+                }
+            }
+            $traitements = $traitementsFiltres;
+        } else {
+            $traitements = $paginator;
+        }
+
         return $this->render('traitement/index.html.twig', [
-            'traitements' => $paginator,
+            'traitements' => $traitements,
             'consultation' => $n,
+            'filtre' => $filtre,
+            'isPatient' => $isPatient,
             'previous' => $offset - TraitementRepository::ITEMS_PER_PAGE,
             'next' => min(count($paginator), $offset + TraitementRepository::ITEMS_PER_PAGE),
         ]);

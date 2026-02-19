@@ -9,6 +9,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 
 class TraitementType extends AbstractType
 {
@@ -18,7 +19,7 @@ class TraitementType extends AbstractType
             ->add('medicament')
             ->add('quantite')
             ->add('contenant',ChoiceType::class, ['choices'=>array_combine(Traitement::CHOIX_CONTENANT,Traitement::CHOIX_CONTENANT)])
-            ->add('duree')
+            ->add('duree', IntegerType::class, ['label' => 'Durée (en mois) '])
             ->add('dosage')
             ->add('instructions_posologie')
         ;

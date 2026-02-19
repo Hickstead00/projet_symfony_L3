@@ -19,12 +19,12 @@
             <form method="get" action="{{ path('app_consult_index') }}" class="row g-3 align-items-end">
                 <div class="col-md-5">
                     <label class="form-label small text-muted">Recherche (Nom, Prénom, Sécu)</label>
-                    <input type="text" name="q" class="form-control" 
+                    <input type="text" name="q" class="form-control"
                             value="{{ searchTexte|default('') }}">
                 </div>
                 <div class="col-md-4">
                     <label class="form-label small text-muted">Date</label>
-                    <input type="date" name="date" class="form-control" 
+                    <input type="date" name="date" class="form-control"
                            value="{{ searchDate|default('') }}">
                 </div>
                 <div class="col-md-3 d-flex gap-2">
@@ -36,6 +36,20 @@
     </div>
     {% endif %}
 
+    {% if is_granted('ROLE_PATIENT') %}
+        <div class="mb-3">
+            <span>Trier par :</span>
+            <a href="{{ path('app_consult_index', {sort: 'date', order: sortOrder == 'DESC' ? 'ASC' : 'DESC'}) }}"
+               class="btn btn-sm {{ sortBy == 'date' ? 'btn-dark' : 'btn-outline-dark' }}">
+                Date {% if sortBy == 'date' %}{{ sortOrder == 'DESC' ? '↓' : '↑' }}{% endif %}
+            </a>
+            <a href="{{ path('app_consult_index', {sort: 'medecin', order: sortOrder == 'DESC' ? 'ASC' : 'DESC'}) }}"
+               class="btn btn-sm {{ sortBy == 'medecin' ? 'btn-dark' : 'btn-outline-dark' }}">
+                Médecin {% if sortBy == 'medecin' %}{{ sortOrder == 'DESC' ? '↓' : '↑' }}{% endif %}
+            </a>
+        </div>
+    {% endif %}
+
 
     <div class="card border-0 shadow-sm">
         <div class="table-responsive">
@@ -44,6 +58,9 @@
                     <tr>
                         <th class="py-3 ps-4" style="width: 10%;">Âge</th>
                         <th class="py-3" style="width: 15%;">Date</th>
+                        {% if is_granted('ROLE_PATIENT') %}
+                            <th class="py-3" style="width: 15%;">Médecin</th>
+                        {% endif %}
                         <th class="py-3" style="width: 40%;">Description</th>
                         <th class="py-3 text-end pe-4" style="width: 35%;">Actions</th>
                     </tr>
@@ -53,6 +70,9 @@
                     <tr class="align-middle">
                         <td class="ps-4 text-secondary">{{ c.age }} ans</td>
                         <td class="fw-bold">{{ c.date|date('d/m/Y') }}</td>
+                        {% if is_granted('ROLE_PATIENT') %}
+                            <td>Dr. {{ c.medecin.nom }} {{ c.medecin.prenom }}</td>
+                        {% endif %}
                         <td><span class="text-muted">{{ c.description|slice(0, 20) }}...</span></td>
                         <td class="text-end pe-4">
                             <div class="d-flex justify-content-end gap-1">
@@ -70,7 +90,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="text-center py-4 text-muted">
+                        <td colspan="{{ is_granted('ROLE_PATIENT') ? '5' : '4' }}" class="text-center py-4 text-muted">
                             Aucune consultation trouvée.
                         </td>
                     </tr>
@@ -78,15 +98,15 @@
                 </tbody>
             </table>
         </div>
-    </div>  
+    </div>
     <div class="d-flex justify-content-center gap-3 mt-4">
         {% if previous >= 0 %}
-            <a href="{{ path('app_consult_index', { offset: previous, q: searchTexte, date: searchDate }) }}" 
+            <a href="{{ path('app_consult_index', { offset: previous, q: searchTexte, date: searchDate }) }}"
                class="btn btn-outline-dark">« Précédent</a>
         {% endif %}
 
-        {% if next < consult|length %} 
-            <a href="{{ path('app_consult_index', { offset: next, q: searchTexte, date: searchDate }) }}" 
+        {% if next < consult|length %}
+            <a href="{{ path('app_consult_index', { offset: next, q: searchTexte, date: searchDate }) }}"
                class="btn btn-outline-dark">Suivant »</a>
         {% endif %}
     </div>

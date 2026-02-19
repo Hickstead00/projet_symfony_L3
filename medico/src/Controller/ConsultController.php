@@ -48,19 +48,21 @@ final class ConsultController extends AbstractController
         $user = $this->getUser();
         $offset = max(0, $request->query->getInt('offset', 0));
 
-        $searchTexte = $request->query->get('q'); 
-        $searchDate = $request->query->get('date'); 
+        $searchTexte = $request->query->get('q');
+        $searchDate = $request->query->get('date');
+        $sortBy = $request->query->get('sort', 'date');
+        $sortOrder = $request->query->get('order', 'DESC');
 
         if ($this->isGranted('ROLE_ADMIN')){
-            $paginator = $repository->getConsultationPaginator($offset);
+            $paginator = $repository->getConsultationPaginator($offset, [], $sortBy, $sortOrder);
         } elseif ($this->isGranted('ROLE_MEDECIN')){
             if ($searchTexte || $searchDate) {
                 $paginator = $repository->searchByMedecin($user, $searchTexte, $searchDate);
             } else {
-                $paginator = $repository->getConsultationPaginator($offset, ['medecin' => $user]);
+                $paginator = $repository->getConsultationPaginator($offset, ['medecin' => $user], $sortBy, $sortOrder);
             }
         } elseif ($this->isGranted('ROLE_PATIENT')){
-            $paginator = $repository->getConsultationPaginator($offset, ['patient' => $user]);
+            $paginator = $repository->getConsultationPaginator($offset, ['patient' => $user], $sortBy, $sortOrder);
         }
 
         return $this -> render('consult/index.html.twig', [
@@ -68,7 +70,9 @@ final class ConsultController extends AbstractController
             'previous' => $offset - ConsultationRepository::ITEMS_PER_PAGE,
             'next' => min(count($paginator), $offset + ConsultationRepository::ITEMS_PER_PAGE),
             'searchTexte' => $searchTexte,
-            'searchDate' => $searchDate
+            'searchDate' => $searchDate,
+            'sortBy' => $sortBy,
+            'sortOrder' => $sortOrder,
         ]);
     }
 

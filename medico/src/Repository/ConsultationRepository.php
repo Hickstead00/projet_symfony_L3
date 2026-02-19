@@ -19,10 +19,10 @@ class ConsultationRepository extends ServiceEntityRepository
         parent::__construct($registry, Consultation::class);
     }
 
-    public function getConsultationPaginator(int $offset, array $criteria = []): Paginator
+    public function getConsultationPaginator(int $offset, array $criteria = [], string $sortBy = 'date', string $sortOrder = 'DESC'): Paginator
     {
         $qb = $this->createQueryBuilder('consultation')
-            ->orderBy('consultation.date', 'DESC')
+            ->leftJoin('consultation.medecin', 'medecin')
             ->SetMaxResults(self::ITEMS_PER_PAGE)
             ->setFirstResult($offset);
 
@@ -31,14 +31,20 @@ class ConsultationRepository extends ServiceEntityRepository
                 ->setParameter($field, $value);
         }
 
+        if ($sortBy == 'medecin') {
+            $qb->orderBy('medecin.nom', $sortOrder);
+        } else {
+            $qb->orderBy('consultation.date', $sortOrder);
+        }
+
         return new Paginator($qb->getQuery());
     }
 
     public function searchByMedecin($medecin, ?string $texte = null, ?string $date = null)
        {
         $qb = $this->createQueryBuilder('c')
-            ->leftJoin('c.patient', 'p') 
-            ->where('c.medecin = :medecin') 
+            ->leftJoin('c.patient', 'p')
+            ->where('c.medecin = :medecin')
             ->setParameter('medecin', $medecin)
             ->orderBy('c.date', 'DESC');
 
@@ -47,9 +53,9 @@ class ConsultationRepository extends ServiceEntityRepository
                 ->setParameter('val', '%' . $texte . '%');
             }
             if ($date) {
-                
+
                 $qb->andWhere('c.date LIKE :dateVal')
-                ->setParameter('dateVal', $date . '%'); 
+                ->setParameter('dateVal', $date . '%');
             }
             return $qb->getQuery()->getResult();
         }

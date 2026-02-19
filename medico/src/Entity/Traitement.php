@@ -126,4 +126,31 @@ class Traitement
 
         return $this;
     }
+
+    public function getDateFin(): ?\DateTime
+    {
+        if (!$this->consultation || !$this->consultation->getDate()){
+            return null;
+        }
+
+        $dateFin = clone $this->consultation->getDate();
+        $dateFin->modify('+' . $this->duree . ' months');
+        return $dateFin;
+    }
+
+    public function isTermine(): bool
+    {
+        $dateFin = $this->getDateFin();
+
+        if (!$dateFin){
+            return false;
+        }
+
+        return $dateFin < new \DateTime('today');
+    }
+
+    public function isEnCours(): bool
+    {
+        return !$this->isTermine();
+    }
 }

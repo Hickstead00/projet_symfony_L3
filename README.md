@@ -155,3 +155,14 @@
 - Modification du `HomeController` pour pouvoir recuperer tout les utilisateurs.
 - Ajout d'un methode pour rechercher parmis tout les utilisateurs dans `UserRepository` via Nom/Prénom/Num Secu/Adresse Mail.
 - Modification du twig `index home` pour pouvoir utiliser la recherche d'un utilisateur par un admin.
+
+**QUESTION 21 (BODIN Virgile)**
+
+- Modification de l'entité Traitement -> Ajout de méthodes permettant de calculer la date de fin d'un traitement via la date de la consultation + la durée du traitement
+  - Utilisation de la documentation https://www.php.net/manual/en/datetime.modify.php pour modifier un objet de type date
+- Modification du Repository Consultation pour ajouter la possibilité de paginer par nom de médecin et par date de consultation
+- Modification du controller de Consultation pour renvoyer aux template les nouvelles options
+- Modification du controller de Traitement pour envoyer les elements de filtrage par en cours/terminé
+- Modification du template consult/index.html.twig pour ajouter les boutons Date / Medecin pour le tri
+- Modification du template traitement/index.html.twig pour ajouter les boutons de filtre par traitement en cours/terminé
+- Aggrandissement substantiel du lot de fixtures pour que chaque patient ai des consultations, et que chaque consultation ai au moins 10 traitement afin de proposer le test de la pagination directement

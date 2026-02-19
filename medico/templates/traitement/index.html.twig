@@ -17,6 +17,24 @@
         </div>
     </div>
 
+    {% if isPatient %}
+        <div class="mb-3">
+            <span>Afficher :</span>
+            <a href="{{ path('app_traitement_index', {n: consultation.id}) }}"
+               class="btn btn-sm {{ filtre == 'tous' ? 'btn-dark' : 'btn-outline-dark' }}">
+                Tous
+            </a>
+            <a href="{{ path('app_traitement_index', {n: consultation.id, filtre: 'encours'}) }}"
+               class="btn btn-sm {{ filtre == 'encours' ? 'btn-success' : 'btn-outline-success' }}">
+                En cours
+            </a>
+            <a href="{{ path('app_traitement_index', {n: consultation.id, filtre: 'termines'}) }}"
+               class="btn btn-sm {{ filtre == 'termines' ? 'btn-secondary' : 'btn-outline-secondary' }}">
+                Terminés
+            </a>
+        </div>
+    {% endif %}
+
     <div class="card border-0 shadow-sm">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
@@ -25,8 +43,10 @@
                         <th class="py-3 ps-4">Médicament</th>
                         <th class="py-3">Quantité</th>
                         <th class="py-3">Durée</th>
+                        <th class="py-3">Fin le</th>
                         <th class="py-3">Dosage</th>
                         <th class="py-3">Posologie</th>
+                        <th class="py-3">Statut</th>
                         <th class="py-3 text-end pe-4">Actions</th>
                     </tr>
                 </thead>
@@ -35,9 +55,17 @@
                     <tr class="align-middle">
                         <td class="ps-4 fw-bold">{{ traitement.medicament }}</td>
                         <td>{{ traitement.quantite }} {{ traitement.contenant }}</td>
-                        <td>{{ traitement.duree }}</td>
+                        <td>{{ traitement.duree }} mois</td>
+                        <td>{{ traitement.dateFin|date('d/m/Y') }}</td>
                         <td><span class="text-muted">{{ traitement.dosage }}</span></td>
                         <td><span class="text-muted">{{ traitement.instructionsPosologie }}</span></td>
+                        <td>
+                            {% if traitement.isTermine %}
+                                <span class="badge bg-secondary">Terminé</span>
+                            {% else %}
+                                <span class="badge bg-success">En cours</span>
+                            {% endif %}
+                        </td>
                         <td class="text-end pe-4">
                             <div class="d-flex justify-content-end gap-1">
                                 <a href="{{ path('app_traitement_show', {'n': consultation.id,'id': traitement.id}) }}"
@@ -54,13 +82,14 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="5" class="text-center py-4 text-muted">Aucun traitement trouvé</td>
+                        <td colspan="7" class="text-center py-4 text-muted">Aucun traitement trouvé</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
     </div>
+    {% if not isPatient or filtre == 'tous' %}
     <div class="d-flex justify-content-center gap-3 mt-4">
         {% if previous >= 0 %}
             <a href="{{ path('app_traitement_index', {n: consultation.id, offset: previous}) }}" class="btn btn-outline-dark">« Précédent</a>
@@ -70,5 +99,6 @@
             <a href="{{ path('app_traitement_index', {n: consultation.id, offset: next}) }}" class="btn btn-outline-dark">Suivant »</a>
         {% endif %}
     </div>
+    {% endif %}
 </div>
 {% endblock %}
