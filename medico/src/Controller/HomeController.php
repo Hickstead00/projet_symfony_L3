@@ -8,7 +8,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\UserRepository;
 use Symfony\Component\HttpFoundation\Request;
 
-
 final class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home')]
@@ -16,31 +15,32 @@ final class HomeController extends AbstractController
     {
         $user = $this->getUser();
         $q = $request->query->get('q');
-
-        $consultations = $user->getConsultationsMed();
         $patients = [];
+        $allUsers = [];
 
-        $patientAdmin = $u->findByRole('ROLE_PATIENT');
+        if ($this->isGranted('ROLE_ADMIN')) {
+            $allUsers = $u->searchAllUsers($q);
+        } else {
+            $consultations = $user->getConsultationsMed();
 
-        foreach ($consultations as $c) {
-            $p = $c->getPatient();
-            
-            if ($q) {
-                
-                $match = stripos($p->getNom(), $q) !== false || stripos($p->getPrenom(), $q) !== false;
-                if (!$match) {
-                    continue; 
+            foreach ($consultations as $c) {
+                $p = $c->getPatient();
+
+                if ($q) {
+                    $match = stripos($p->getNom(), $q) !== false || stripos($p->getPrenom(), $q) !== false;
+                    if (!$match) continue;
                 }
+
+                $patients[] = $p;
             }
-            
-            $patients[] = $p;
+
+            $patients = array_unique($patients);
         }
-        $patientList= array_unique($patients);
+
         return $this->render('home/index.html.twig', [
             'controller_name' => 'HomeController',
-            'patients'=>$patientList,
-            'patientsAdmin'=>$patientAdmin,
-
+            'patients' => $patients,
+            'patientsAdmin' => $allUsers,
         ]);
     }
 }

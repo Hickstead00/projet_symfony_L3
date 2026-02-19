@@ -59,6 +59,20 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $qb->getQuery()->getResult();
     }
 
+        public function searchAllUsers(?string $texte = null): array
+        {
+            $qb = $this->createQueryBuilder('u')
+                ->orderBy('u.nom', 'ASC');
+
+            if ($texte) {
+                $qb->andWhere('u.nom LIKE :val OR u.prenom LIKE :val OR u.ssn LIKE :val OR u.email LIKE :val')
+                ->setParameter('val', '%' . $texte . '%');
+            }
+
+            return $qb->getQuery()->getResult();
+        }
+
+
     //    public function findOneBySomeField($value): ?User
     //    {
     //        return $this->createQueryBuilder('u')

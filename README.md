@@ -146,7 +146,12 @@
 
 **QUESTION 19 (GOMES CARDOSO Rui Pedro)**
 
-- Ajout dans les fichier Repository de méthode pour recuperer des element avec une 'createQueryBuilder'
+- Ajout dans les fichier Repository de méthode pour recuperer des element avec une `createQueryBuilder`
 - Mise a jour des controleur pour récupérer ce que l'utilisateur tape
-- Ajout dans les page twig des élément pour voir la barre de recherche 
+- Ajout dans les page twig des élément pour voir la barre de recherche
 
+**QUESTION 20 (AMGHAR Gassien)**
+
+- Modification du `HomeController` pour pouvoir recuperer tout les utilisateurs.
+- Ajout d'un methode pour rechercher parmis tout les utilisateurs dans `UserRepository` via Nom/Prénom/Num Secu/Adresse Mail.
+- Modification du twig `index home` pour pouvoir utiliser la recherche d'un utilisateur par un admin.
