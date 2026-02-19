@@ -6,6 +6,17 @@
 
 \- FAURE-BIGNOLAS Guerric L3 MIAGE guerric.faure-bignolas@etu.univ-orleans.fr
 
+**COMMANDES A EXECUTER LORS DE LA PREMIERE UTILISATION DE L'APPLICATION FINALE**
+-> 'cd cc1-g10'
+-> 'cd medico'
+-> 'symfony composer install'
+-> 'symfony console doctrine:fixtures:load'
+
+**EXTENSION**
+
+L'extension que nous souhaitons développer est un **marché noir fictif** de vente de médicament en tout genre qui sera accessible via la navbar du site. Ce marché noir sera pourvu d'un **panier simple** avec possibilité d'achat. Les médicaments acheté pourront être **utilisés dans le formulaire de traitement pour les préscrires**. Les medecins et les administrateurs pourrons **rajouter des articles à vendre** et pourront consulter leurs articles en ventes dans un onglet différent.
+
+
 **QUESTION 1 (BODIN VIRGILE)**
 
 - Initialisation du dépôt git, de gitignore et attribute
@@ -166,3 +177,8 @@
 - Modification du template consult/index.html.twig pour ajouter les boutons Date / Medecin pour le tri
 - Modification du template traitement/index.html.twig pour ajouter les boutons de filtre par traitement en cours/terminé
 - Aggrandissement substantiel du lot de fixtures pour que chaque patient ai des consultations, et que chaque consultation ai au moins 10 traitement afin de proposer le test de la pagination directement
+
+**QUESTION 22 (FAURE--BIGNOLAS GUERRIC)**
+
+- Description de l'extension et ajout des commandes pour la première execution
+
