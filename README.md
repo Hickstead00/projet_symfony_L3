@@ -16,7 +16,6 @@
 
 L'extension que nous souhaitons développer est un **marché noir fictif** de vente de médicament en tout genre qui sera accessible via la navbar du site. Ce marché noir sera pourvu d'un **panier simple** avec possibilité d'achat. Les médicaments acheté pourront être **utilisés dans le formulaire de traitement pour les préscrires**. Les medecins et les administrateurs pourrons **rajouter des articles à vendre** et pourront consulter leurs articles en ventes dans un onglet différent.
 
-
 **QUESTION 1 (BODIN VIRGILE)**
 
 - Initialisation du dépôt git, de gitignore et attribute
@@ -182,3 +181,10 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 
 - Description de l'extension et ajout des commandes pour la première execution
 
+**QUESTION 22 (BODIN Virgile)**
+
+- Création de l'entité ItemMarcheNoir afin de représenter un item du marché noir
+- Création de l'entité StockMedecin afin de représenter le stock personnel d'un médecin
+- Création du Repository ItemMarcheNoirRepository, ainsi que de quelques méthodes auxilliaire de recherche
+- Modification de l'entité Traitement pour lier un traitement à chaque stock personnel des médecins pour affichage du stock personnalisé de chaque médecin lors de la délivrance d'un traitement
+- Création du Repository StockMedecinRepository, ainsi que de quelques méthodes de recherche

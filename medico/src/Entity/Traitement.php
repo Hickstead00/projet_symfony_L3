@@ -38,6 +38,11 @@ class Traitement
     #[ORM\JoinColumn(nullable:false,onDelete:'CASCADE')]
     private ?Consultation $consultation = null;
 
+    #[ORM\ManyToOne(targetEntity: StockMedecin::class)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?StockMedecin $medocDispo = null;
+
+
     public function getId(): ?int
     {
         return $this->id;
@@ -152,5 +157,17 @@ class Traitement
     public function isEnCours(): bool
     {
         return !$this->isTermine();
+    }
+
+    public function getMedocDispo(): ?StockMedecin
+    {
+        return $this->medocDispo;
+    }
+
+    public function setMedocDispo(?StockMedecin $medocDispo): static
+    {
+        $this->medocDispo = $medocDispo;
+
+        return $this;
     }
 }
