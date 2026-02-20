@@ -193,3 +193,10 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 
 - Import des images des items du shop dans le dossier public/images/marche-noir
 - Modification de l'AppFixtures afin de rajouter la création des items de base du marché noir
+
+**QUESTION 22 (BODIN Virgile)**
+
+- Création des deux fichiers javascript permettant un affichage console + un compte à rebours
+- Création du MarcheNoirController afin de gérer la navigation vers le marché noir en vérifiant via une fonction privée si l'user est bien medecin ou admin pour y laisser l'accès
+- Création des templates de base du marché noir avec un style css personnalisé
+- Après découverte d'une fuite du CSS lors de l'EXIT du marché noir causé par l'importmap/php qui récupère turbo, ajout de la contrainte data-turbo=false -> https://turbo.hotwired.dev/reference/attributes pour forcer le rechargement complet des pages

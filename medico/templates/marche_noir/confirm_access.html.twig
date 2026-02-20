@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Attention ! Accès Marché Noir{% endblock %}
+
+{% block body %}
+
+    <div class="text-center mt-5">
+        <h1 class="text-danger mb-4">⚠ Attention ! Accès au Marché Noir</h1>
+        <p class="lead">Vous vous apprêtez à entrer dans une section non autorisée de l'application.
+            Veuillez confirmer que vous souhaitez continuer.</p>
+        <div class="alert alert-danger">
+            <p class="mb-0">Redirection automatique dans
+                <span id="countdown" class="fw-bold" data-redirect="{{ path('app_home') }}">5</span> secondes...
+            </p>
+        </div>
+        <div class="mt-4">
+            <a class="btn btn-success mx-2" href="{{ path('marche_noir_shop') }}" data-turbo="false">FORCER L'ACCÈS</a>
+            <a class="btn btn-danger mx-2" href="{{ path('app_home') }}">Retour à l'accueil</a>
+        </div>
+    </div>
+
+    <script src="{{ asset('js/countdown.js') }}"></script>
+
+{% endblock %}

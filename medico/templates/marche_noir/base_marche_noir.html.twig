@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Medico — Marché Noir{% endblock %}</title>
+
+    {{ importmap('app') }}
+
+    <style>
+        body {
+            background: #000 !important;
+            color: #d0021b !important;
+            font-family: 'Courier New', Courier, monospace !important;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1, h2, h3, .glow {
+            color: #d0021b !important;
+            font-weight: 400;
+            text-shadow: 0 0 10px #ff4c4c;
+        }
+
+        .navbar {
+            background-color: #0a0a0a !important;
+            border-bottom: 2px solid #d0021b !important;
+        }
+
+        .navbar-marche-noir .navbar-brand {
+            color: #d0021b !important;
+            font-family: 'Courier New', Courier, monospace !important;
+        }
+
+        .navbar-marche-noir .navbar-brand:hover {
+            color: #ff4c4c !important;
+        }
+
+        .navbar-marche-noir .nav-link {
+            color: #d0021b !important;
+            font-family: 'Courier New', Courier, monospace !important;
+        }
+
+        .navbar-marche-noir .nav-link:hover,
+        .navbar-marche-noir .nav-link.active {
+            color: #ff4c4c !important;
+            text-shadow: 0 0 8px #ff4c4c;
+        }
+
+        .btn-bm {
+            background-color: #000 !important;
+            border: 1px solid #d0021b !important;
+            color: #d0021b !important;
+        }
+
+        .btn-bm:hover {
+            background-color: #d0021b !important;
+            color: #000 !important;
+        }
+
+        .btn-outline-bm {
+            color: #d0021b !important;
+            border: 1px solid #d0021b !important;
+            background: transparent !important;
+        }
+
+        .btn-outline-bm:hover {
+            background-color: #d0021b !important;
+            color: #000 !important;
+        }
+
+        a {
+            color: #d0021b !important;
+        }
+
+        a:hover {
+            color: #ff4c4c !important;
+        }
+
+        .card {
+            background-color: #000 !important;
+            border: 1px solid #d0021b !important;
+        }
+
+        .card-title {
+            color: #d0021b !important;
+            font-weight: 400;
+            text-shadow: 0 0 10px #ff4c4c;
+        }
+
+        .card-text, .card-body {
+            color: #d0021b !important;
+        }
+
+        .card .btn-bm:hover {
+            background-color: #d0021b !important;
+            color: #000 !important;
+        }
+
+        .terminal-border {
+            background-color: #111 !important;
+            border: 2px solid #d0021b !important;
+            padding: 15px;
+            margin-bottom: 30px;
+            font-family: 'Courier New', Courier, monospace !important;
+        }
+
+        .console-line {
+            margin-bottom: 5px;
+        }
+
+        .price {
+            color: #0cee44 !important;
+            font-weight: bold;
+            text-shadow: #9ec4a7 0 0 10px;
+        }
+
+        .card-text.prix-article {
+            color: #0cee44 !important;
+            font-weight: bold;
+            text-shadow: #9ec4a7 0 0 10px;
+        }
+
+        .item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .badge-vendeur {
+            background-color: #1a1a1a !important;
+            border: 1px solid #d0021b;
+            color: #ff4c4c !important;
+            font-size: 0.7rem;
+        }
+
+        .form-control, .form-select {
+            background-color: #111 !important;
+            border: 1px solid #d0021b !important;
+            color: #d0021b !important;
+            font-family: 'Courier New', Courier, monospace !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 5px #d0021b !important;
+        }
+
+        .form-label {
+            color: #d0021b !important;
+        }
+
+        .table {
+            color: #d0021b !important;
+            border-color: #d0021b !important;
+        }
+
+        .table thead {
+            background-color: #0a0a0a !important;
+        }
+
+        .alert-success {
+            background-color: #0a1a0a !important;
+            border-color: #0cee44 !important;
+            color: #0cee44 !important;
+        }
+
+        .alert-danger {
+            background-color: #1a0a0a !important;
+            border-color: #d0021b !important;
+            color: #ff4c4c !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg mb-4">
+        <div class="container">
+            <a class="navbar-brand glow" href="{{ path('marche_noir_shop') }}">
+                ☠ Marché-Noir v2.123.88.SymfonyUpgraded
+            </a>
+            <div class="ms-auto">
+                <a href="{{ path('app_home') }}" class="btn btn-outline-bm btn-sm" data-turbo="false">EXIT</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container flex-grow-1">
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="border-top border-danger py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">TRANSACTIONS SÉCURISÉES</p>
+            <p class="mb-0 small">v2.123.88 | Connexion chiffrée</p>
+        </div>
+    </footer>
+
+{% block javascripts %}{% endblock %}
+</body>
+
+</html>

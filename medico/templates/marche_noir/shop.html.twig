@@ -1,0 +1,25 @@
+{% extends 'marche_noir/base_marche_noir.html.twig' %}
+
+{% block title %}Marché-Noir{% endblock %}
+
+{% block body %}
+
+    <div id="terminal-sequence" class="terminal-border">
+        <div class="console-line"><span>$ Initialisation du shop...</span></div>
+        <div class="console-line"><span>$ [OK] Shop initialisé</span></div>
+        <div class="console-line"><span>$ Chargement des articles disponibles...</span></div>
+        <div class="console-line"><span>$ [OK] Articles chargés avec succès</span></div>
+    </div>
+
+    <div id="marche-noir-contenu" style="display: none;">
+        <div class="text-center">
+            <h1 class="mb-4">Bienvenue dans le Marché Noir</h1>
+            <p class="lead">Toute commande est définitive</p>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/terminal.js') }}"></script>
+{% endblock %}

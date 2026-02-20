@@ -44,6 +44,12 @@
                 Connecté : {{ app.user.prenom }} {{ app.user.nom }} ({{ app.user.roles|join(', ') }})
             </span>
         </div>
+        {% if is_granted('ROLE_MEDECIN') or is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('marche_noir_confirm') }}" class="btn btn-outline-danger btn-sm rounded-pill px-3 me-2" data-turbo="false">
+                <img src="{{ asset('images/marche-noir/poison-bottle.svg') }}" alt="Marché Noir" style="height: 20px; width: 20px;">
+                Marché Noir
+            </a>
+        {% endif %}
         <a href="{{ path('app_logout') }}" class="btn btn-outline-light btn-sm rounded-pill px-3">Déconnexion</a>
         {% endif %}
     </nav>
