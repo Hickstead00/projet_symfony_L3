@@ -3,6 +3,7 @@
 namespace App\Fixtures;
 
 use App\Entity\Consultation;
+use App\Entity\ItemMarcheNoir;
 use App\Entity\Traitement;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -282,6 +283,55 @@ class AppFixtures extends Fixture
                 $traitement->setConsultation($consult);
                 $manager->persist($traitement);
             }
+        }
+
+        $itemsData = [
+            [
+                'nom' => 'Tramadol',
+                'prix' => 3.45e-05,
+                'description' => 'Pour les patients avec des gros bobos à la tête',
+                'imageName' => 'tramadol.png',
+            ],
+            [
+                'nom' => 'Frontline',
+                'prix' => 0.0001895,
+                'description' => 'Très utile contre les moustiques (très très efficace)',
+                'imageName' => 'frontline.png',
+            ],
+            [
+                'nom' => "Potion d'immortalité",
+                'prix' => 8.01908,
+                'description' => "Elixir provenant de Transylvanie, effet permenant. ! Attention Usage unique !",
+                'imageName' => 'potion_rouge.png',
+            ],
+            [
+                'nom' => 'Xanax',
+                'prix' => 1e-06,
+                'description' => "XANAX est utilisé chez l'adulte dans le traitement des manifestations anxieuses sévères, handicapantes ou exposant l'individu à une détresse extrême.",
+                'imageName' => 'xanax.png',
+            ],
+            [
+                'nom' => 'Clenbuterol',
+                'prix' => 0.00063098,
+                'description' => 'Medicamento para caballos, no peligroso',
+                'imageName' => 'clembuterol.png',
+            ],
+            [
+                'nom' => "Filtre d'amour",
+                'prix' => 3.6860488,
+                'description' => "Potion très très puissante, pouvant faire tomber amoureux n'importe quel être vivant. Provenance : Royaume de Maugre",
+                'imageName' => 'potion_bleue.png',
+            ],
+        ];
+
+
+        foreach ($itemsData as $data) {
+            $item = new ItemMarcheNoir();
+            $item->setNom($data['nom']);
+            $item->setPrix($data['prix']);
+            $item->setDescription($data['description']);
+            $item->setImageName($data['imageName']);
+            $manager->persist($item);
         }
 
         $manager->flush();

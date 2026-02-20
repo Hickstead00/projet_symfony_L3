@@ -188,3 +188,8 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 - Création du Repository ItemMarcheNoirRepository, ainsi que de quelques méthodes auxilliaire de recherche
 - Modification de l'entité Traitement pour lier un traitement à chaque stock personnel des médecins pour affichage du stock personnalisé de chaque médecin lors de la délivrance d'un traitement
 - Création du Repository StockMedecinRepository, ainsi que de quelques méthodes de recherche
+
+**QUESTION 22 (BODIN Virgile)**
+
+- Import des images des items du shop dans le dossier public/images/marche-noir
+- Modification de l'AppFixtures afin de rajouter la création des items de base du marché noir
