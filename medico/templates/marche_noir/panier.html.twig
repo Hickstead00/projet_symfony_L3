@@ -17,6 +17,9 @@
                                         {% if item.imageName %}
                                             <img src="{{ asset('images/marche-noir/' ~ item.imageName) }}"
                                                  class="item-img" alt="{{ item.nom }}">
+                                        {% else %}
+                                            <img src="{{ path('marche_noir_image', {id: item_id}) }}"
+                                         class="item-img" alt="{{ item.nom }}">
                                         {% endif %}
                                     </div>
                                     <div class="col-md-3">

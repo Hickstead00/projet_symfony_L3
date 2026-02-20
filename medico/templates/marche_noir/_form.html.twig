@@ -1,0 +1,33 @@
+{{ form_start(form) }}
+
+    <div class="row g-3 console-line">
+        
+        <div class="col-md-8">
+            {{ form_row(form.nom) }}
+        </div>
+        
+        <div class="col-md-4">
+            {{ form_row(form.prix) }}
+        </div>
+        
+        <div class="col-12 mt-3">
+            {{ form_row(form.description) }}
+        </div>
+        
+        <div class="col-12 mt-3">
+            {# J'ai remplacé l'alert bootstrap par une div avec une bordure rouge pour coller au terminal #}
+            <div class="p-3 mb-3" style="border: 1px dashed #d0021b; color: #ff4c4c; font-size: 0.85rem; background: #0a0a0a;">
+                [INFO_SYSTEM] : Upload d'image autorisé. (Max 2Mo, formats JPEG/PNG). 
+            </div>
+            {{ form_row(form.imageFile) }}
+        </div>
+        
+    </div>
+
+    <div class="d-flex justify-content-end mt-4 pt-3 border-top" style="border-color: #d0021b !important;">
+        <button type="submit" class="btn btn-bm px-4 fw-bold">
+            > {{ button_label|default('AJOTUER_ITEM') }}
+        </button>
+    </div>
+
+{{ form_end(form) }}

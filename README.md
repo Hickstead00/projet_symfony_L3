@@ -181,7 +181,7 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 
 - Description de l'extension et ajout des commandes pour la première execution
 
-**QUESTION 22 (BODIN Virgile)**
+**QUESTION 23 (BODIN Virgile)**
 
 - Création de l'entité ItemMarcheNoir afin de représenter un item du marché noir
 - Création de l'entité StockMedecin afin de représenter le stock personnel d'un médecin
@@ -189,27 +189,34 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 - Modification de l'entité Traitement pour lier un traitement à chaque stock personnel des médecins pour affichage du stock personnalisé de chaque médecin lors de la délivrance d'un traitement
 - Création du Repository StockMedecinRepository, ainsi que de quelques méthodes de recherche
 
-**QUESTION 22 (BODIN Virgile)**
+**QUESTION 23 (BODIN Virgile)**
 
 - Import des images des items du shop dans le dossier public/images/marche-noir
 - Modification de l'AppFixtures afin de rajouter la création des items de base du marché noir
 
-**QUESTION 22 (BODIN Virgile)**
+**QUESTION 23 (BODIN Virgile)**
 
 - Création des deux fichiers javascript permettant un affichage console + un compte à rebours
 - Création du MarcheNoirController afin de gérer la navigation vers le marché noir en vérifiant via une fonction privée si l'user est bien medecin ou admin pour y laisser l'accès
 - Création des templates de base du marché noir avec un style css personnalisé
 - Découverte d'une fuite du CSS vers le site de base lors de l'EXIT du marché noir causé par l'importmap.php qui récupère turbo. Ajout de la contrainte data-turbo=false -> https://turbo.hotwired.dev/reference/attributes pour forcer le rechargement complet des pages
 
-**QUESTION 22 (BODIN Virgile)**
+**QUESTION 23 (BODIN Virgile)**
 
 - Récupération dans le controller du marché noir de tout les items listés sur le marché
 - Affichage dans le template des items via une double vérification
   - {% if item.imageName %} -> Pour les items du marché de "base" on va chercher l'image dans les fichiers public/images/marche-noir
   - {% else %} -> L'image est un BLOB stocké directement en BD, on ira donc le récupérer via l'id de l'ItemMarcheNoir pour le restituer
 
-**QUESTION 22 (BODIN Virgile)**
+**QUESTION 23 (BODIN Virgile)**
 
 - Ajout dans le controller des methodes permettant d'ajouter un item au panier, de le retirer, de vider le panier et d'afficher la page du panier
 - Ajout dans le template du shop de l'affichage du panier + le nombre d'article si > 0
 - Ajout du template panier permettant d'afficher le détail du panier avec placement des boutons pour un futur ajout +/- et valider achat
+
+**QUESTION 23 (GOMES CARDOSO Rui Pedro)**
+
+- Ajout du Form pour ajouter un nouvelle item au marché noir avec l'utilisation de 'mapped : false' dans l'ajout du ficher pour pouvoir le gerer dans le controleur l'image en la divisant en 'MimeType' et en 'ImageBlob'
+- Ajout dans le controleur de la route '/marche-noir/new' pour ajouter un item + set de l'image grace a la récuperation du UploadFile du form
+- Ajout dans le controleur de la methode showImage pour retrouver une image dans le serveur qui sera renvoyer par une response
+- Ajout des page twig pour le form de l'ajout de l'item

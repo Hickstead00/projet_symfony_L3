@@ -112,17 +112,6 @@ class ItemMarcheNoir
         return $this;
     }
 
-    public function getQuantite(): int
-    {
-        return $this->quantite;
-    }
-
-    public function setQuantite(int $quantite): static
-    {
-        $this->quantite = $quantite;
-        return $this;
-    }
-
     public function getVendeur(): ?User
     {
         return $this->vendeur;
@@ -142,7 +131,7 @@ class ItemMarcheNoir
 
     public function __toString(): string
     {
-        return $this->nom . ' (' . $this->quantite . ' en stock)';
+        return $this->nom . ' (' . $this->quantite . ')';
     }
 
 }
