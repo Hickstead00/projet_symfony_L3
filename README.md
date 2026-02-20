@@ -207,3 +207,9 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 - Affichage dans le template des items via une double vérification
   - {% if item.imageName %} -> Pour les items du marché de "base" on va chercher l'image dans les fichiers public/images/marche-noir
   - {% else %} -> L'image est un BLOB stocké directement en BD, on ira donc le récupérer via l'id de l'ItemMarcheNoir pour le restituer
+
+**QUESTION 22 (BODIN Virgile)**
+
+- Ajout dans le controller des methodes permettant d'ajouter un item au panier, de le retirer, de vider le panier et d'afficher la page du panier
+- Ajout dans le template du shop de l'affichage du panier + le nombre d'article si > 0
+- Ajout du template panier permettant d'afficher le détail du panier avec placement des boutons pour un futur ajout +/- et valider achat

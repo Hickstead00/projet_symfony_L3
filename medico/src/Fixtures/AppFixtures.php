@@ -288,25 +288,25 @@ class AppFixtures extends Fixture
         $itemsData = [
             [
                 'nom' => 'Tramadol',
-                'prix' => 3.45e-05,
+                'prix' => 0.00003450,
                 'description' => 'Pour les patients avec des gros bobos à la tête',
                 'imageName' => 'tramadol.png',
             ],
             [
                 'nom' => 'Frontline',
-                'prix' => 0.0001895,
+                'prix' => 0.00018950,
                 'description' => 'Très utile contre les moustiques (très très efficace)',
                 'imageName' => 'frontline.png',
             ],
             [
                 'nom' => "Potion d'immortalité",
-                'prix' => 8.01908,
+                'prix' => 8.01908000,
                 'description' => "Elixir provenant de Transylvanie, effet permenant. ! Attention Usage unique !",
                 'imageName' => 'potion_rouge.png',
             ],
             [
                 'nom' => 'Xanax',
-                'prix' => 1e-06,
+                'prix' => 0.00000100,
                 'description' => "XANAX est utilisé chez l'adulte dans le traitement des manifestations anxieuses sévères, handicapantes ou exposant l'individu à une détresse extrême.",
                 'imageName' => 'xanax.png',
             ],
@@ -318,7 +318,7 @@ class AppFixtures extends Fixture
             ],
             [
                 'nom' => "Filtre d'amour",
-                'prix' => 3.6860488,
+                'prix' => 3.68604880,
                 'description' => "Potion très très puissante, pouvant faire tomber amoureux n'importe quel être vivant. Provenance : Royaume de Maugre",
                 'imageName' => 'potion_bleue.png',
             ],

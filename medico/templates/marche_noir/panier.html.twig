@@ -1,0 +1,62 @@
+{% extends 'marche_noir/base_marche_noir.html.twig' %}
+
+{% block title %}Mon Panier{% endblock %}
+
+{% block body %}
+    <div class="mt-4">
+        <h1 class="mb-4 text-center">Mon Panier</h1>
+
+        {% if panier is not empty %}
+            <div class="row">
+                <div class="col-md-8">
+                    {% for item_id, item in panier %}
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2">
+                                        {% if item.imageName %}
+                                            <img src="{{ asset('images/marche-noir/' ~ item.imageName) }}"
+                                                 class="item-img" alt="{{ item.nom }}">
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h5 class="card-title">{{ item.nom }}</h5>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <span class="price">{{ item.prix|number_format(8, '.', '') }} BTC</span>
+                                    </div>
+                                    <div class="col-md-5 d-flex align-items-center gap-2">
+                                        <span>Qté: {{ item.quantite }}</span>
+                                        <a href="#" class="btn btn-bm btn-sm">+</a>
+                                        <a href="#" class="btn btn-bm btn-sm">-</a>
+                                        <a href="{{ path('marche_noir_retirer', {id: item_id}) }}" class="btn btn-bm btn-sm">Supprimer</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Récapitulatif</h5>
+                            <hr style="border-color: #d0021b;">
+                            <p>Nombre d'articles: <strong>{{ nombre_articles }}</strong></p>
+                            <p>Total: <span class="price"><strong>{{ total|number_format(8, '.', '') }} BTC</strong></span></p>
+                            <hr style="border-color: #d0021b;">
+                            <a href="#" class="btn btn-bm w-100 mb-2">Valider l'achat</a>
+                            <a href="{{ path('marche_noir_vider') }}" class="btn btn-bm w-100 mb-2">Vider le panier</a>
+                            <a href="{{ path('marche_noir_shop') }}" class="btn btn-outline-bm w-100">Continuer mes achats</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="text-center">
+                <p class="lead">Votre panier est vide</p>
+                <a href="{{ path('marche_noir_shop') }}" class="btn btn-bm">Retour au Marché-Noir</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
