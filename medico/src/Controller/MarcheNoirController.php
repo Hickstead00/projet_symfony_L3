@@ -36,6 +36,65 @@ class MarcheNoirController extends AbstractController
             'panier_nombre_articles' => $nbArticles,
         ]);
     }
+    #[Route('/marche-noir/mes_articles',name:'marche_noir_mes_articles' )]
+    public function mesArticles(ItemMarcheNoirRepository $item,Request $request): Response
+    {
+        $vendeur = $this->getUser()->getId();
+        $articlesVendeur = $item -> findByVendeur($vendeur);
+
+        return $this->render('marche_noir/mes_articles.html.twig',[
+            'itemVendeurs' => $articlesVendeur,
+        ]);
+    }
+    #[Route('/marche-noir/{id}/delete', name: 'item_marche_delete', methods: ['POST'])]
+    public function delete(Request $request, ItemMarcheNoir $item, EntityManagerInterface $entityManager): Response
+    {
+        if ($item->getVendeur() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('ACCESS DENIED : Ce n\'est pas votre article.!');
+        }
+        if ($this->isCsrfTokenValid('delete'.$item->getId(), $request->request->get('_token')))
+            {
+                $entityManager->remove($item);
+                $entityManager->flush();
+                $this->addFlash('success', 'L\'aRTiclE @ éTé suPpri#ée');
+    }
+        return $this->redirectToRoute('marche_noir_mes_articles');
+    }
+
+    #[Route('/marche-noir/{id}/edit', name: 'item_marche_edit',methods: ['GET', 'POST'])]
+    public function edit(Request $request, ItemMarcheNoir $item, EntityManagerInterface $entityManager): Response
+    {
+        if ($item->getVendeur() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('ACCESS DENIED : Ce n\'est pas votre article.');
+        }
+        $form = $this->createForm(ItemMarcheNoirType::class, $item);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $imageFile = $form->get('imageFile')->getData();
+
+            if ($imageFile) {
+               
+                $item->setImageMimeType($imageFile->getMimeType());
+
+                
+                $imageContenuBinaire = file_get_contents($imageFile->getPathname());
+                $item->setImageBlob($imageContenuBinaire);
+
+                $item->setImageName(null);
+            }
+
+            $entityManager->persist($item);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('marche_noir_mes_articles', ['item' => $item->getId()], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('marche_noir/edit.html.twig', [
+            'item' => $item,
+            'form' => $form,
+        ]);
+    }
 
     #[Route('/marche-noir/panier', name: 'marche_noir_panier')]
     public function panier(Request $request): Response

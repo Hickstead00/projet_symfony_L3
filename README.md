@@ -220,3 +220,9 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 - Ajout dans le controleur de la route '/marche-noir/new' pour ajouter un item + set de l'image grace a la récuperation du UploadFile du form
 - Ajout dans le controleur de la methode showImage pour retrouver une image dans le serveur qui sera renvoyer par une response
 - Ajout des page twig pour le form de l'ajout de l'item
+
+**QUESTION 23 (FAURE--BIGNOLAS GUERRIC)**
+
+- Ajout du templates "Mes articles" qui repertorie les articles mis en vente par le medecin/admin
+- Modification des templates pour afficher uniquement les articles mis en ventes par les autres utilisateurs
+- Ajout des fonctions de suppressions et de modifications des articles si on en est le vendeur

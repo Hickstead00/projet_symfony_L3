@@ -39,14 +39,14 @@ class SecurityController extends AbstractController
     }
 
     #[Route('/user/{id}/delete', name: 'app_user_delete', methods: ['POST'])]
-public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
-{
-    if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->request->get('_token')))
-        {
-        $entityManager->remove($user);
-        $entityManager->flush();
-        $this->addFlash('success', 'L\'utilisateur et ses données ont été supprimés.');
+    public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->request->get('_token')))
+            {
+                $entityManager->remove($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'L\'utilisateur et ses données ont été supprimés.');
     }
-    return $this->redirectToRoute('app_consult_index');
-}
+        return $this->redirectToRoute('app_consult_index');
+    }
 }

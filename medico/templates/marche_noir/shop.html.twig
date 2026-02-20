@@ -17,9 +17,13 @@
             <h1 class="mb-4">Bienvenue dans le Marché Noir</h1>
             <p class="lead">Toute commande est définitive</p>
         </div>
-
-        <div class="d-flex justify-content-end mt-4 mb-4">
+        <div class="d-flex justify-content-between mt-4 mb-4">
+            <div class="d-flex gap-2">
+            <a href="{{ path('marche_noir_mes_articles') }}" class="btn btn-outline-bm">
+                Mes Articles
+            </a>
             <a href="{{ path('app_marche_noir_new') }}" class="btn btn-outline-bm"> Ajouter item</a>
+        </div>
             <a href="{{ path('marche_noir_panier') }}" class="btn btn-outline-bm">
                 Voir mon panier
                 {% if panier_nombre_articles > 0 %}
@@ -30,6 +34,7 @@
 
         <div class="row row-cols-1 row-cols-md-2 g-4 mt-4">
             {% for item in items %}
+                {%if item.vendeur != app.user%}
                 <div class="col">
                     <div class="card mb-4 shadow-sm p-2 d-flex flex-row align-items-stretch h-100" style="min-height: 210px;">
 
@@ -54,6 +59,7 @@
 
                     </div>
                 </div>
+                {%endif%}
             {% else %}
                 <div class="col-12 text-center">
                     <p class="lead">Aucun article disponible pour le moment.</p>
