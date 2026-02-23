@@ -15,10 +15,11 @@
                 {{ form_start(registrationForm) }}
                 <div class="mb-3"></div>
                 {{ form_widget(registrationForm) }}
-            </div>
+            
 
             <button type="submit" class="btn btn-dark w-100 shadow-sm mt-2">Créer un compte</button>
             {{ form_end(registrationForm) }}
+            </div>
 
             <div class="text-center">
                 <p><a href="{{ path('app_login') }}" class="fw-bold text-dark">Déjà un compte ? Se connecter</a></p>

@@ -27,7 +27,7 @@ final class HomeController extends AbstractController
                 $p = $c->getPatient();
 
                 if ($q) {
-                    $match = stripos($p->getNom(), $q) !== false || stripos($p->getPrenom(), $q) !== false;
+                    $match = stripos($p->getNom(), $q) !== false || stripos($p->getPrenom(), $q) !== false || stripos($p->getSsn(), $q) !== false;
                     if (!$match) continue;
                 }
 

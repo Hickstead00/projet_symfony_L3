@@ -53,7 +53,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             ->orderBy('u.nom', 'ASC');
 
         if ($texte) {
-            $qb->andWhere('u.nom LIKE :val OR u.prenom LIKE :val OR u.numSecu LIKE :val')
+            $qb->andWhere('u.nom LIKE :val OR u.prenom LIKE :val OR u.ssn LIKE :val')
             ->setParameter('val', '%' . $texte . '%');
         }
         return $qb->getQuery()->getResult();

@@ -7,37 +7,35 @@
 \- FAURE-BIGNOLAS Guerric L3 MIAGE guerric.faure-bignolas@etu.univ-orleans.fr
 
 **COMMANDES A EXECUTER LORS DE LA PREMIERE UTILISATION DE L'APPLICATION FINALE**
--> 'cd cc1-g10'
--> 'cd medico'
--> 'symfony composer install'
--> 'rm migrations/Version\*.php'
--> 'symfony console doctrine:database:drop --force'
--> 'symfony console doctrine:fixtures:load'
--> 'symfony console m:mig'
--> 'symfony console d:m:m'
+- 'symfony composer install'
+- 'rm migrations/Version*.php' (ne pas faire si le dossier migration est vide)
+- 'symfony console doctrine:database:drop --force'
+- 'symfony console m:mig'
+- 'symfony console d:m:m'
+- 'symfony console doctrine:fixtures:load'
 
 **COMPTES ADMIN/MEDECIN/PATIENT POUR POUVOIR TESTER LES FONCTIONNALITES DE RECHERCHE**
 
-**admin** (role admin)
-email : admin@gmail.com
-mdp : admin123
-numéro_sécurité_sociale : 100000000000000
-prénom : admin
-nom : admin
+**admin** (role admin) :
+- email : admin@gmail.com
+- mdp : admin123
+- numéro_sécurité_sociale : 100000000000000
+- prénom : admin
+- nom : admin
 
-**medecin** (role medecin)
-email : medecin@gmail.com
-mdp : medecin123
-numéro_sécurité_sociale : 111111111111111
-prénom : Frédéric
-nom : Loulergue
+**medecin** (role medecin) :
+- email : medecin@gmail.com
+- mdp : medecin123
+- numéro_sécurité_sociale : 100000000000001
+- prénom : Docteur
+- nom : House
 
-**patient** (role patient)
-email : loulergue@gmail.com
-mdp : loulergue123
-numéro_sécurité_sociale : 100000000000001
-prénom : docteur
-nom : House
+**patient** (role patient) : 
+- email : loulergue@gmail.com
+- mdp : loulergue123
+- numéro_sécurité_sociale : 111111111111111
+- prénom : Fréderic
+- nom : Loulergue
 
 **EXTENSION**
 
