@@ -10,6 +10,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use App\Entity\StockMedecin;
 
 class TraitementType extends AbstractType
 {
@@ -22,6 +23,14 @@ class TraitementType extends AbstractType
             ->add('duree', IntegerType::class, ['label' => 'Durée (en mois) '])
             ->add('dosage')
             ->add('instructions_posologie')
+            ->add('medocDispo', EntityType::class, [
+                'class' => StockMedecin::class,
+                'choices' => array_filter($options['stock_medecin'], fn(StockMedecin $s) => $s->getQuantite() > 0),
+                'choice_label' => fn(StockMedecin $s) => $s->getItem()->getNom() . ' (' . $s->getQuantite() . ' en stock)',
+                'label' => 'Item du stock',
+                'required' => false,
+                'placeholder' => '-- Aucun item --',
+            ])
         ;
     }
 
@@ -29,6 +38,7 @@ class TraitementType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Traitement::class,
+            'stock_medecin' => [],
         ]);
     }
 }

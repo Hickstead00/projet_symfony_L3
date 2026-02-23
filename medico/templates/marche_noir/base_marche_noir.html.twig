@@ -19,7 +19,10 @@
             margin: 0;
         }
 
-        h1, h2, h3, .glow {
+        h1,
+        h2,
+        h3,
+        .glow {
             color: #d0021b !important;
             font-weight: 400;
             text-shadow: 0 0 10px #ff4c4c;
@@ -91,7 +94,8 @@
             text-shadow: 0 0 10px #ff4c4c;
         }
 
-        .card-text, .card-body {
+        .card-text,
+        .card-body {
             color: #d0021b !important;
         }
 
@@ -138,14 +142,16 @@
             font-size: 0.7rem;
         }
 
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             background-color: #111 !important;
             border: 1px solid #d0021b !important;
             color: #d0021b !important;
             font-family: 'Courier New', Courier, monospace !important;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             box-shadow: 0 0 5px #d0021b !important;
         }
 
@@ -190,6 +196,13 @@
     </nav>
 
     <main class="container flex-grow-1">
+        {% for message in app.flashes('success') %}
+        <div class="alert alert-success mt-3">{{ message }}</div>
+        {% endfor %}
+        {% for message in app.flashes('error') %}
+        <div class="alert alert-danger mt-3">{{ message }}</div>
+        {% endfor %}
+
         {% block body %}{% endblock %}
     </main>
 
@@ -200,7 +213,7 @@
         </div>
     </footer>
 
-{% block javascripts %}{% endblock %}
+    {% block javascripts %}{% endblock %}
 </body>
 
 </html>

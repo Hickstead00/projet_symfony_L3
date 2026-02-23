@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\StockMedecin;
 
 #[Route('/consults/{n}/traitements')]
 final class TraitementController extends AbstractController
@@ -72,10 +73,18 @@ final class TraitementController extends AbstractController
             return $this->redirectToRoute('app_traitement_index', ['n' => $n->getId()]);
         }
 
-        $form = $this->createForm(TraitementType::class, $traitement);
+        $stock = $entityManager->getRepository(StockMedecin::class)->findBy(['medecin' => $this->getUser()]);
+
+        $form = $this->createForm(TraitementType::class, $traitement,['stock_medecin' => $stock]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $medocDispo = $traitement->getMedocDispo();
+
+            if ($medocDispo) {
+                $medocDispo->decrementerStock();
+            }
+
             $entityManager->persist($traitement);
             $entityManager->flush();
 
@@ -133,8 +142,9 @@ final class TraitementController extends AbstractController
             return $this->redirectToRoute('app_traitement_index', ['n' => $n->getId()]);
         }
 
+        $stock = $entityManager->getRepository(StockMedecin::class)->findBy(['medecin' => $this->getUser()]);
 
-        $form = $this->createForm(TraitementType::class, $traitement);
+        $form = $this->createForm(TraitementType::class, $traitement,['stock_medecin' => $stock]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

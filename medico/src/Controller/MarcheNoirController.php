@@ -10,6 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\ItemMarcheNoir;
 use App\Form\ItemMarcheNoirType;
+use App\Entity\StockMedecin;
 
 
 class MarcheNoirController extends AbstractController
@@ -239,4 +240,79 @@ class MarcheNoirController extends AbstractController
         return $response;
     }
 
+    #[Route('/marche-noir/panier/valider', name: 'marche_noir_valider')]
+    public function valider(Request $request, EntityManagerInterface $entityManager, ItemMarcheNoirRepository $itemRepository,): Response 
+    {
+        if($redirect = $this -> checkAccesMarche()) return $redirect;
+
+        $session = $request -> getSession();
+        $panier = $session -> get('panier', []);
+
+        if(empty($panier)){
+            $this->addFlash('error','Votre panier est vide.');
+            return $this->redirectToRoute('marche_noir_panier');
+        }
+
+        $acheteur = $this -> getUser();
+        $stock = $entityManager -> getRepository(StockMedecin::class);
+
+        foreach ($panier as $itemId => $panierItem) {
+            $item = $itemRepository->find((int) $itemId);
+
+            $stockMedecin = $entityManager->getRepository(StockMedecin::class)->findOneBy([
+                'medecin' => $this->getUser(),
+                'item' => $item,
+            ]);
+
+            if ($stockMedecin) {
+                $stockMedecin->incrementerStock($panierItem['quantite']);
+            } else {
+                $stockMedecin = new StockMedecin();
+                $stockMedecin->setMedecin($this->getUser());
+                $stockMedecin->setItem($item);
+                $stockMedecin->setQuantite($panierItem['quantite']);
+                $entityManager->persist($stockMedecin);
+            }
+        }
+
+        $entityManager->flush();
+        $session->remove('panier');
+
+        $this->addFlash('success', 'AcHaT v@LiDé !');
+        return $this->redirectToRoute('marche_noir_shop');
+    }
+
+    #[Route('/marche-noir/panier/incrementer/{id}', name: 'marche_noir_incrementer')]
+    public function incrementer(int $id, Request $request): Response
+    {
+        $session = $request->getSession();
+        $panier = $session->get('panier', []);
+
+        if (isset($panier[(string) $id])) {
+            $panier[(string) $id]['quantite']++;
+        }
+
+        $session->set('panier', $panier);
+        return $this->redirectToRoute('marche_noir_panier');
+    }
+
+    #[Route('/marche-noir/panier/decrementer/{id}', name: 'marche_noir_decrementer')]
+    public function decrementer(int $id, Request $request): Response
+    {
+        $session = $request->getSession();
+        $panier = $session->get('panier', []);
+
+        if (isset($panier[(string) $id])) {
+            $panier[(string) $id]['quantite']--;
+
+            if ($panier[(string) $id]['quantite'] <= 0) {
+                unset($panier[(string) $id]);
+            }
+        }
+
+        $session->set('panier', $panier);
+        return $this->redirectToRoute('marche_noir_panier');
+    }
 }
+    
+

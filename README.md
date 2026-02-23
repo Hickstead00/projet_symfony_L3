@@ -10,7 +10,34 @@
 -> 'cd cc1-g10'
 -> 'cd medico'
 -> 'symfony composer install'
+-> 'rm migrations/Version\*.php'
+-> 'symfony console doctrine:database:drop --force'
 -> 'symfony console doctrine:fixtures:load'
+-> 'symfony console m:mig'
+-> 'symfony console d:m:m'
+
+**COMPTES ADMIN/MEDECIN/PATIENT POUR POUVOIR TESTER LES FONCTIONNALITES DE RECHERCHE**
+
+**admin** (role admin)
+email : admin@gmail.com
+mdp : admin123
+numéro_sécurité_sociale : 100000000000000
+prénom : admin
+nom : admin
+
+**medecin** (role medecin)
+email : medecin@gmail.com
+mdp : medecin123
+numéro_sécurité_sociale : 111111111111111
+prénom : Frédéric
+nom : Loulergue
+
+**patient** (role patient)
+email : loulergue@gmail.com
+mdp : loulergue123
+numéro_sécurité_sociale : 100000000000001
+prénom : docteur
+nom : House
 
 **EXTENSION**
 
@@ -226,3 +253,11 @@ L'extension que nous souhaitons développer est un **marché noir fictif** de ve
 - Ajout du templates "Mes articles" qui repertorie les articles mis en vente par le medecin/admin
 - Modification des templates pour afficher uniquement les articles mis en ventes par les autres utilisateurs
 - Ajout des fonctions de suppressions et de modifications des articles si on en est le vendeur
+
+**QUESTION 24 (AMGHAR Gassien)**
+
+- Ajout de la méthode `valider()` dans MarcheNoirController afin de valider l'achat et de lié le médicament au `StockMedecin`.
+- Ajout des méthodes `incrementer` & `decrementer` pour faire fonctionner les boutons +/- du panier.
+- Modification du new dans `TraitementController` pour gerer l'ajout d'un item du marché noir au formulaire de nouveau traitement.
+- Modification du form de traiment pour pouvoir séléctionner un item du marché noir.
+- Modification des templates afin d'afficher toutes ces modifications.

@@ -34,6 +34,14 @@
                         <th class="ps-4 py-3 bg-light">Instructions posologie</th>
                         <td class="text-muted">{{ traitement.instructionsPosologie }}</td>
                     </tr>
+                    <tr>
+                        {% if traitement.medocDispo %}
+                        <th class="ps-4 py-3 bg-light">Médicament douteux préscrit</th>
+                        <td>
+                            {{ traitement.medocDispo.item.nom}}
+                            {% endif %}
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>

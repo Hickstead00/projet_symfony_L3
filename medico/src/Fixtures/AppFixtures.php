@@ -105,8 +105,8 @@ class AppFixtures extends Fixture
         $manager->persist($medecin2);
 
         $patient1 = new User();
-        $patient1->setEmail('loulergu@gmail.com');
-        $patient1->setPassword($this->passwordHasher->hashPassword($patient1, 'loulergu123'));
+        $patient1->setEmail('loulergue@gmail.com');
+        $patient1->setPassword($this->passwordHasher->hashPassword($patient1, 'loulergue123'));
         $patient1->setSsn('111111111111111');
         $patient1->setPrenom('Frédéric');
         $patient1->setNom('Loulergue');
