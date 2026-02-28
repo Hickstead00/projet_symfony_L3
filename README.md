@@ -41,6 +41,30 @@
 
 L'extension que nous souhaitons développer est un **marché noir fictif** de vente de médicament en tout genre qui sera accessible via la navbar du site. Ce marché noir sera pourvu d'un **panier simple** avec possibilité d'achat. Les médicaments acheté pourront être **utilisés dans le formulaire de traitement pour les préscrires**. Les medecins et les administrateurs pourrons **rajouter des articles à vendre** et pourront consulter leurs articles en ventes dans un onglet différent.
 
+**FONCTIONNALITE DE L'EXTENSION**
+
+L'extension permet d'accéder au marché noir après un onglet d'avertissement accompagné d'un compte à rebours.
+
+À la première visite, un script de chargement se lance automatiquement pour une expérience plus immersive.
+
+Chaque article disponible peut être ajouté au panier. Depuis l'onglet **Panier**, vous pouvez :
+
+- Ajouter ou retirer des quantités via les boutons `+` / `-`
+- Supprimer des articles
+- Finaliser votre achat afin d'utiliser les objets acquis et les affecter à des traitements via le formulaire de traitement. La quantité achetée est bien prise en compte — si vous achetez 2 fois le même article, vous pourrez l'affecter 2 fois.
+
+
+Vente d'article : 
+
+Il est désormais possible de mettre des articles en vente sur le marché.
+
+Pour ce faire :
+
+1. Rendez-vous dans l'onglet `Mes Articles`
+2. Cliquez sur `Ajouter un item`
+3. Une fois ajouté, votre article sera visible et achetable par les autres utilisateurs du marché noir
+
+
 **QUESTION 1 (BODIN VIRGILE)**
 
 - Initialisation du dépôt git, de gitignore et attribute
